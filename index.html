@@ -76,7 +76,7 @@ body .box,body:not([data-l=x]) .card{background:linear-gradient(180deg,#0e1528,#
 <div id="v" role="status" aria-live="polite">TUNGGU</div>
 <div id="w">Menyambungkan data…</div>
 <div class="box"><div id="e4t">Empat tahap: menunggu data…</div><button type="button" id="e4csv">Unduh data candle (CSV)</button></div>
-<details class="box"><summary><b>Indikator dan sinyal (on/off)</b></summary><div class="row" style="margin-top:8px"><button type="button" data-v="proj" aria-pressed="true">Proyeksi ke depan</button><button type="button" data-v="zone2" aria-pressed="false">Zona swing lampau</button><button type="button" data-v="swing2" aria-pressed="false">Swing high / low</button><button type="button" data-v="bo2" aria-pressed="false">BOS / CHoCH / Sweep</button><button type="button" data-v="ob2" aria-pressed="false">Order block / FVG</button><button type="button" data-v="up" aria-pressed="true">Rim luar</button><button type="button" data-v="in" aria-pressed="true">Rim dalam</button><button type="button" data-v="sma" aria-pressed="true">SMA</button><button type="button" data-v="ema" aria-pressed="true">EMA</button><button type="button" data-v="e5" aria-pressed="true">EMA 5</button><button type="button" data-v="j" aria-pressed="true">J jenuh</button><button type="button" data-v="turn" aria-pressed="true">◆ Arah EMA</button><button type="button" data-v="sig" aria-pressed="true">▲▼ Riwayat sinyal</button><button type="button" data-v="tgt" aria-pressed="true">Garis target</button><button type="button" data-v="stat" aria-pressed="true">Status sinyal</button><button type="button" data-v="news" aria-pressed="true">Garis berita</button><button type="button" data-v="rim" aria-pressed="true">Candle di rim</button><button type="button" data-v="konf" aria-pressed="true">Sinyal konfirmasi</button><button type="button" data-v="vp" aria-pressed="true">Volume profile</button></div><div class="row" style="margin-top:8px"><button type="button" id="allOn">Semua on</button><button type="button" id="allOff">Semua off</button></div></details>
+<details class="box"><summary><b>Indikator dan sinyal (on/off)</b></summary><div class="row" style="margin-top:8px"><button type="button" data-v="proj" aria-pressed="true">Proyeksi ke depan</button><button type="button" data-v="zone2" aria-pressed="false">Zona swing lampau</button><button type="button" data-v="swing2" aria-pressed="false">Swing high / low</button><button type="button" data-v="bo2" aria-pressed="false">BOS / CHoCH / Sweep</button><button type="button" data-v="ob2" aria-pressed="false">Order block / FVG</button><button type="button" data-v="up" aria-pressed="true">Rim luar</button><button type="button" data-v="in" aria-pressed="true">Rim dalam</button><button type="button" data-v="sma" aria-pressed="true">SMA</button><button type="button" data-v="ema" aria-pressed="true">EMA</button><button type="button" data-v="e5" aria-pressed="true">EMA 5</button><button type="button" data-v="j" aria-pressed="true">J jenuh</button><button type="button" data-v="turn" aria-pressed="true">◆ Arah EMA</button><button type="button" data-v="sig" aria-pressed="true">▲▼ Riwayat sinyal</button><button type="button" data-v="tgt" aria-pressed="true">Garis target</button><button type="button" data-v="stat" aria-pressed="true">Status sinyal</button><button type="button" data-v="news" aria-pressed="true">Garis berita</button><button type="button" data-v="rim" aria-pressed="true">Candle di rim</button><button type="button" data-v="konf" aria-pressed="true">Sinyal konfirmasi</button><button type="button" data-v="serap" aria-pressed="true">WAIT 9 tenaga terserap</button><button type="button" data-v="vp" aria-pressed="true">Volume profile</button></div><div class="row" style="margin-top:8px"><button type="button" id="allOn">Semua on</button><button type="button" id="allOff">Semua off</button></div></details>
 <label><input type="checkbox" id="mk" checked> Tanda candle</label>
 <small>Scroll atau cubit untuk zoom, geser untuk melihat riwayat, klik dua kali untuk reset. Arahkan atau ketuk: garis rim = zona entry, candle terakhir = arah yang saling mendukung, area kanan = proyeksi. P = pin, B = besar, PB = pullback.</small>
 <details class="box"><summary><b>Setelan dan semua time frame</b></summary><div class="row" style="margin-top:8px"><label>Time frame <select id="tf"><option value="60">1m</option><option value="120">2m</option><option value="180">3m</option><option value="300">5m</option><option value="900">15m</option><option value="1800">30m</option><option value="3600">1h</option><option value="14400">4h</option><option value="86400">1D</option></select></label>
@@ -206,11 +206,13 @@ el.innerHTML=h+"<small>Ini peluang warna candle saat ditutup, dibandingkan open.
 function render(){try{if(C.length<P.n+40){$("#w").textContent="Candle belum cukup untuk SMA "+P.n+".";return}const R=RULE(),B=calc(C,R),n=C.length-2,px=C[n+1].c,E=engine();
 const age=Date.now()/1000-C[n+1].t,stale=age>gr*3;let L=E.ok?E.live:null,done=false;
 if(L){const k=C[n+1],ask=L.d<0?SP[sym]:0;done=L.d*((L.d>0?k.l:k.h)+ask-L.sl)<=0||L.d*((L.d>0?k.h:k.l)+ask-L.tp)>=0;if(done)L=null}
+let serapD=0,serapF=false;if(L&&on("serap")){const j=C.findIndex(z=>z.t===L.t);const h=j>0&&serap(B,j,L.d);if(h){serapD=L.d;serapF=!!h.floppy;L=null}}
 const proven=E.ok&&E.verdict==="TERBUKTI",weak=E.ok&&E.verdict==="LEMAH";
 let head="TUNGGU",col="#f5b942",sub="",d=0,goal=px;
 if(CACHED)sub="Data tersimpan, menunggu data langsung…";else if(stale)sub="Pasar tutup atau data tertunda. Tidak ada sinyal.";
 else if(!E.ok)sub="Riwayat belum cukup untuk menguji profil ini ("+E.have+" dari "+E.need+" candle).";
 else if(!proven&&!weak){head="JANGAN ENTRY";col="#93a1c0";sub="Harga "+f(px)+" · tidak ada aturan yang untung setelah spread pada profil ini."}
+else if(serapD){head=serapF?"FLOPPY":"WAIT "+(serapD>0?"BELI":"JUAL");sub="Harga "+f(px)+" · tenaga terserap: ekor panjang dan candle lawan mendahului sinyal."}
 else if(L){d=L.d;goal=L.tp;head=(proven?"SINYAL ":"PANTAU ")+(d>0?"BELI":"JUAL")+(proven?"":" · belum terbukti");col=!proven?"#f5b942":d>0?"#2dd4a7":"#ff5d73";sub=(L.state==="baru"?"Entry sekitar "+f(L.e):"Posisi sejak "+jam(L.t)+" · entry "+f(L.e)+" (jangan dikejar)")+" · SL "+f(L.sl)+" · TP "+f(L.tp)+" · harga "+f(px);
 if(L.state==="baru"){catat(L,E.verdict);if(proven&&on("stat")&&seen!==C[n].t){seen=C[n].t;navigator.vibrate&&navigator.vibrate(200)}}}
 else sub="Harga "+f(px)+(done?" · posisi terakhir sudah selesai":" · belum ada pemicu pada candle yang sudah close")+(proven?".":" · edge profil ini belum terbukti.");
@@ -347,29 +349,91 @@ function tenagaPalsu(B,i,d){return palsu(B,i,d)||(palsu(B,i-1,d)&&rimBuka(B,i,d)
 function celah(B,i){return Math.abs(B.ema[i]-B.sma[i])/(B.atr[i]||1)}
 function lebarMA(B,i){if(i<12)return false;const rata=C.slice(i-10,i).reduce((s,z)=>s+Math.abs(z.c-z.o),0)/10;
 return celah(B,i)>=.4&&Math.abs(B.ema[i]-B.sma[i])>Math.abs(B.ema[i-2]-B.sma[i-2])&&Math.abs(C[i].c-C[i].o)>=1.3*rata}
+/* WAIT 6: SMA-EMA baru menyeberang (<=6 candle), jarak langsung melebar (>=0,3 ATR, naik >=0,15 ATR dalam 2 candle),
+   tetapi arah tidak serasi: laju SMA masih di bawah 70% laju EMA. Menahan BELI dan JUAL. */
+function silangLebar(B,i){if(i<22)return 0;const g=z=>B.ema[z]-B.sma[z],d=Math.sign(g(i));if(!d)return 0;
+let baru=false;for(let j=i-5;j<=i;j++)if(d*g(j-1)<=0){baru=true;break}
+const e=d*(B.ema[i]-B.ema[i-1]),m=d*(B.sma[i]-B.sma[i-1]);
+return baru&&celah(B,i)>=.3&&d*(g(i)-g(i-2))>=.15*B.atr[i]&&e>0&&m<.7*e?d:0}
+/* WAIT 7, candle panjang tanpa tenaga: badan >=2x rata-rata 10 candle, tetapi SMA datar, EMA nyaris tidak ikut,
+   rim searah tidak ikut bergerak dan rim lawan tidak membuka */
+function hampa(B,i){if(i<12)return 0;const k=C[i],d=Math.sign(k.c-k.o),a=B.atr[i]||1;if(!d)return 0;
+const rata=C.slice(i-10,i).reduce((s,z)=>s+Math.abs(z.c-z.o),0)/10;
+return Math.abs(k.c-k.o)>=2*rata&&d*(B.sma[i]-B.sma[i-1])<.1*a&&d*(B.ema[i]-B.ema[i-1])<.25*a&&d*(B.rim(d,i)-B.rim(d,i-1))<.2*a&&rimBuka(B,i,d)<.2?d:0}
+/* ditahan sampai 3 candle sesudahnya, lepas lebih cepat bila SMA, EMA dan rim lawan sudah ikut */
+function masihHampa(B,i){for(let j=i;j>=Math.max(12,i-3);j--){const d=hampa(B,j);if(!d)continue;
+if(j<i&&d*(B.sma[i]-B.sma[i-1])>=.1*B.atr[i]&&d*(B.ema[i]-B.ema[i-1])>0&&rimBuka(B,i,d)>=.1)return null;return{d:d,asal:j}}return null}
+/* FLOPPY keriting: 3 candle terakhir pendek (rata-rata badan <0,5 ATR), >=3x ganti warna dalam 6 candle,
+   dan rim atas serta bawah sama-sama berbalik arah >=2x dalam 10 candle. Menahan BELI dan JUAL. */
+function keriting(B,i){if(i<26)return false;let ganti=0,badan=0;
+for(let j=i-5;j<=i;j++)if((C[j].c>=C[j].o)!==(C[j-1].c>=C[j-1].o))ganti++;
+for(let j=i-2;j<=i;j++)badan+=Math.abs(C[j].c-C[j].o)/3;
+const balik=d=>{let r=0,p=0;for(let j=i-9;j<=i;j++){const x=Math.sign(B.rim(d,j)-B.rim(d,j-1));if(p&&x&&x!==p)r++;if(x)p=x}return r};
+return ganti>=3&&badan<.5*B.atr[i]&&balik(1)>=2&&balik(-1)>=2}
+/* FLOPPY datar patah-patah: 7 candle SEBELUM sinyal (candle sinyal tidak dihitung, agar satu candle panjang tidak menipu),
+SMA dan EMA bergerak <=0,35 ATR, salah satu rim luar juga datar (<=0,2 ATR), dan SMA/EMA pernah berganti arah. Menahan BELI dan JUAL. */
+const DATAR={n:7,ma:.35,rim:.2,patah:1};
+function datarPatah(B,i){if(i<16)return false;const a=B.atr[i]||1,w=Array.from({length:DATAR.n},(z,q)=>i-DATAR.n+q),
+lebar=g=>{const v=w.map(g);return(Math.max(...v)-Math.min(...v))/a},
+patah=g=>{let r=0,p=0;for(let q=1;q<w.length;q++){const x=Math.sign(g(w[q])-g(w[q-1]));if(p&&x&&x!==p)r++;if(x)p=x}return r},
+sma=j=>B.sma[j],ema=j=>B.ema[j];
+return lebar(sma)<=DATAR.ma&&lebar(ema)<=DATAR.ma&&Math.min(lebar(j=>B.rim(1,j)),lebar(j=>B.rim(-1,j)))<=DATAR.rim&&patah(sma)+patah(ema)>=DATAR.patah}
+/* BELI/JUAL deret: 3 candle sewarna dengan close berurutan searah, SMA dan EMA searah 2 candle berturut,
+dan rim lawan membengkok mengikuti arah (BELI: rim bawah naik). Lolos walau filter floppy/WAIT lama menahan. */
+function deret(B,i){if(i<19)return 0;const d=Math.sign(C[i].c-C[i].o),a=B.atr[i]||1;if(!d)return 0;
+let badan=0;for(let j=i-2;j<=i;j++){if(d*(C[j].c-C[j].o)<=0||d*(C[j].c-C[j-1].c)<=0)return 0;badan+=Math.abs(C[j].c-C[j].o)/3}
+const laju=(g,j)=>d*(g[j]-g[j-1])/a,tekuk=j=>d*(B.rim(-d,j)-B.rim(-d,j-1))/a;
+return badan>=.4*a&&[i-1,i].every(j=>laju(B.sma,j)>=.08&&laju(B.ema,j)>=.08)&&tekuk(i)>=.3&&tekuk(i)-tekuk(i-2)>=.25&&
+d*(C[i].c-B.sma[i])>0&&d*(C[i].c-B.ema[i])>0&&pinbar(B,i,d)<2?d:0}
+/* WAIT 8, sentuh rim tanpa respon: candle berekor, didahului candle berekor warna lawan, menyentuh rim searah,
+tetapi laju SMA dan EMA tidak bertambah dan rim lawan tidak membuka */
+function sentuhHampa(B,i){if(i<19)return 0;const k=C[i],q=C[i-1],d=Math.sign(k.c-k.o),a=B.atr[i]||1;if(!d||d*(q.c-q.o)>=0)return 0;
+const ekor=z=>z.h-z.l-Math.abs(z.c-z.o)>=.5*Math.abs(z.c-z.o),laju=(g,j)=>d*(g[j]-g[j-1])/a;
+return ekor(k)&&ekor(q)&&d*((d>0?k.h:k.l)-B.rim(d,i))>=-.1*a&&[B.sma,B.ema].every(g=>laju(g,i)<.3&&laju(g,i)-laju(g,i-1)<.08)&&rimBuka(B,i,d)<.1?d:0}
+/* WAIT 9, tenaga terserap. Wajib: dalam 3 candle sebelumnya ada ekor panjang searah sinyal (BELI: ekor atas) dan
+   dalam 2 candle sebelumnya ada candle warna lawan. Ditambah minimal 2 dari 3: SMA-EMA melebar,
+   rim searah patah-patah, rim lawan tidak yakin membuka. */
+const SERAP={ekor:.4,atr:.3,lebar:.05,patah:.03,buka:.1,min:2,tutup:.1};
+function serap(B,i,d){if(i<16||!d||d*(C[i].c-C[i].o)<=0)return null;
+const ekor=[i-1,i-2,i-3].some(j=>{const k=C[j],w=d>0?k.h-Math.max(k.o,k.c):Math.min(k.o,k.c)-k.l;return w>=SERAP.ekor*(k.h-k.l)&&w>=Math.abs(k.c-k.o)&&w>=SERAP.atr*B.atr[j]});
+if(!ekor||![i-1,i-2].some(j=>d*(C[j].c-C[j].o)<0))return null;
+const a=B.atr[i]||1,lebar=celah(B,i)-celah(B,i-2)>=SERAP.lebar;
+let n=0,p=0;for(let j=i-5;j<=i;j++){const v=(B.rim(d,j)-B.rim(d,j-1))/a,x=Math.abs(v)<SERAP.patah?0:Math.sign(v);if(p&&x&&x!==p)n++;if(x)p=x}
+const patah=n>=1,ragu=rimBuka(B,i,d)<SERAP.buka||rimBuka(B,i-1,d)<SERAP.buka/2;
+if(lebar+patah+ragu>=SERAP.min)return{lebar:lebar,patah:patah,ragu:ragu};
+/* rim lawan jelas menutup: cukup sendirian, ditandai FLOPPY */
+return rimBuka(B,i,d)<=-SERAP.tutup?{floppy:true}:null}
 let LKEY="",LMAP={};
-function peta(B){const z=C[C.length-1],key=sym+gr+C.length+":"+z.t+":"+z.c+":"+P.n+":"+P.k+":"+P.k2+P.ctr+B.n;if(key===LKEY)return LMAP;LKEY=key;LMAP={};
+function peta(B){const z=C[C.length-1],key=sym+gr+C.length+":"+z.t+":"+z.c+":"+P.n+":"+P.k+":"+P.k2+P.ctr+B.n+on("serap");if(key===LKEY)return LMAP;LKEY=key;LMAP={};
 let tunggu=null,arah=0,fl=false;for(let i=16;i<C.length-1;i++){const v=empat(B,i),f=flop(B,i);
+const tahan=x=>{const h=on("serap")&&serap(B,i,x);if(!h)return false;LMAP[i]=h.floppy?{t:"FLOPPY",d:0,serap:x}:{t:"WAIT 9",d:x};tunggu=null;arah=0;return true};
 const t=tempelRim(B,i);
+const sh=sentuhHampa(B,i);if(sh){LMAP[i]={t:"WAIT 8",d:sh};tunggu=null;arah=0;fl=false;continue}
+const dr=deret(B,i);if(dr){if(tahan(dr)){fl=false;continue}if(dr!==arah)LMAP[i]={t:dr>0?"BELI":"JUAL",d:dr,dari:i-2,deret:true};arah=dr;tunggu=null;fl=false;continue}
 if(f&&!t&&!(v&&v.ok)){if(!fl)LMAP[i]={t:"FLOPPY",d:0};fl=true;tunggu=null;arah=0;continue}fl=false;
 if(tunggu&&(i-tunggu.i>5||tunggu.d*(C[i].c-B.sma[i])<0))tunggu=null;
 if(arah&&arah*(C[i].c-B.ema[i])<0)arah=0;
 if(mengembang(B,i)&&!t){if(!mengembang(B,i-1)||tempelRim(B,i-1))LMAP[i]={t:"WAIT 2",d:Math.sign(C[i].c-C[i].o)||1};tunggu=null;arah=0;continue}
 let d=v&&v.ok?v.d:t,asal;if(!d&&tunggu&&lanjut(B,i,tunggu.d)){d=tunggu.d;asal=tunggu.i-1}
+const h=masihHampa(B,i);
+if(h&&(h.asal===i||d===h.d)){if(h.asal===i||![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 7"))LMAP[i]={t:"WAIT 7",d:h.d};tunggu=null;arah=0;continue}
+const x=silangLebar(B,i);
+if(x){if(!(LMAP[i-1]&&LMAP[i-1].t==="WAIT 6")&&(d||![2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 6")))LMAP[i]={t:"WAIT 6",d:x};tunggu=null;arah=0;continue}
 if(d&&!(t===d&&kuat(i))&&pinbar(B,i,d)>=2){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 3"))LMAP[i]={t:"WAIT 3",d:d};tunggu=null;continue}
 const dp=d||Math.sign(C[i].c-C[i].o);
 if(dp&&lebarMA(B,i)){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 5"))LMAP[i]={t:"WAIT 5",d:dp};tunggu=null;continue}
 if(dp&&(palsu(B,i,dp)||(d&&tenagaPalsu(B,i,dp)))){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 4"))LMAP[i]={t:"WAIT 4",d:dp};tunggu=null;continue}
-if(d&&semu(B,i,d)){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="FLOPPY"))LMAP[i]={t:"FLOPPY",d:0};tunggu=null;arah=0;continue}
-if(d){if(d!==arah)LMAP[i]={t:d>0?"BELI":"JUAL",d:d,dari:asal};arah=d;tunggu=null;continue}
-const w=belok(B,i);if(w&&w!==arah&&!(tunggu&&tunggu.d===w)){tunggu={i:i,d:w};LMAP[i]={t:"WAIT",d:w}}}return LMAP}
+if(d&&(semu(B,i,d)||keriting(B,i))){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="FLOPPY"))LMAP[i]={t:"FLOPPY",d:0};tunggu=null;arah=0;continue}
+if(d&&datarPatah(B,i)){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="FLOPPY"))LMAP[i]={t:"FLOPPY",d:0};tunggu=null;arah=0;continue}
+if(d){if(tahan(d))continue;if(d!==arah)LMAP[i]={t:d>0?"BELI":"JUAL",d:d,dari:asal};arah=d;tunggu=null;continue}
+const w=belok(B,i);if(w&&w!==arah&&!(tunggu&&tunggu.d===w)){if(tahan(w))continue;tunggu={i:i,d:w};LMAP[i]={t:"WAIT",d:w}}}return LMAP}
 const label4=(B,i)=>peta(B)[i]||null;
-function empatGambar(x,B,X,Y,o,E){x.save();x.font="700 11px system-ui";x.textAlign="center";
+function empatGambar(x,B,X,Y,o,E){x.save();const pakai=[];x.font="700 11px system-ui";x.textAlign="center";
 for(let i=Math.max(16,o+1);i<Math.min(E,C.length-1);i++){const v=label4(B,i);if(!v)continue;
 const col=v.d&&!v.t.startsWith("WAIT")?warna(v.d):v.t.startsWith("WAIT")?"#f5b942":"#93a1c0",t=v.t+(v.d&&!/WAIT \d/.test(v.t)?(v.d>0?" ▲":" ▼"):""),
 top=Math.min(Y(C[i].h),Y(C[i-1].h))-4,bot=Math.max(Y(C[i].l),Y(C[i-1].l))+4,px=X(i-o),w=x.measureText(t).width+8,y=v.d<0?top-22:bot+6;
 if(v.d){x.strokeStyle=col;x.lineWidth=v.t.startsWith("WAIT")?1:2;x.strokeRect(X(i-1-o)-G.bw/2,top,2*G.bw,bot-top)}
-x.fillStyle=col;x.fillRect(px-w/2,y,w,16);x.fillStyle="#070b15";x.fillText(t,px,y+12)}x.restore()}
+let ly=y;while(pakai.some(q=>Math.abs(q.x-px)<(q.w+w)/2+2&&Math.abs(q.y-ly)<18))ly+=v.d<0?-18:18;pakai.push({x:px,y:ly,w:w});x.fillStyle=col;x.fillRect(px-w/2,ly,w,16);x.fillStyle="#070b15";x.fillText(t,px,ly+12)}x.restore()}
 /* gaya sorotan SMA/EMA versi 13, dipotong tepat pada candle pembentuk sinyal: dari..i */
 function empatSorot(x,B,X,Y,o,E,i){const v=label4(B,i);if(!v||i<o+1||i>=E)return;const c=v.t.startsWith("WAIT")?"#f5b942":v.d?warna(v.d):"#93a1c0",
 dari=Math.max(o,v.dari===undefined?i-1:Math.min(v.dari,i-1)),ke=Math.min(E-1,C.length-1,i+1),kiri=X(dari-o)-G.bw/2,kanan=X(ke-o)+G.bw/2,a=Math.max(0,dari-1),z=Math.min(C.length-1,ke+1);
@@ -405,8 +469,8 @@ function empatTeks(B,i){const v=label4(B,i),e=empat(B,i),j=i-1,a=B.atr[i]||1,n=z
 return"<b>"+v.t+(v.d?(v.d>0?" ▲":" ▼"):"")+"</b> · "+jam(C[i].t)+" · disorot "+(Math.min(C.length-1,i+1)-Math.min(v.dari===undefined?i-1:v.dari,i-1)+1)+" candle (sebelum, sinyal, sesudah)"+
 [j,i].map((z,q)=>"<br>Candle "+(q?"sinyal":"sebelumnya")+": O "+f(C[z].o)+" · H "+f(C[z].h)+" · L "+f(C[z].l)+" · C "+f(C[z].c)).join("")+
 "<br>SMA "+f(B.sma[i])+" ("+n(B.sma[i]-B.sma[j])+") · EMA "+f(B.ema[i])+" ("+n(B.ema[i]-B.ema[j])+")<br>Rim atas "+f(B.rim(1,i))+" ("+n(B.rim(1,i)-B.rim(1,j))+") · bawah "+f(B.rim(-1,i))+" ("+n(B.rim(-1,i)-B.rim(-1,j))+")"+
-(v.t==="WAIT 2"?"<br><b>WAIT 2:</b> jarak rim luar-dalam mengembang tajam, "+f(Math.abs(P.k-P.k2)*B.sd[i-2])+" menjadi "+f(Math.abs(P.k-P.k2)*B.sd[i])+". Jangan BELI/JUAL.":"")+(v.t==="WAIT 5"?"<br><b>WAIT 5:</b> EMA dan SMA renggang "+celah(B,i).toFixed(2)+" ATR dan masih melebar saat candle panjang. Rawan balik menyamping, jangan BELI/JUAL.":"")+(v.t==="WAIT 4"?"<br><b>WAIT 4, tenaga palsu:</b> candle panjang tetapi rim "+(v.d>0?"bawah":"atas")+" tidak membuka ("+rimBuka(B,i,v.d).toFixed(2)+" ATR). Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.t==="WAIT 3"?"<br><b>WAIT 3:</b> "+pinbar(B,i,v.d)+" pin bar berekor "+(v.d>0?"atas":"bawah")+" dalam 5 candle. Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.d?"<br>Sudut rim lawan: "+n(v.d*(B.rim(-v.d,j)-B.rim(-v.d,i))/a)+" ATR per candle (positif = membuka)":"<br>Candle bolak-balik tanpa arah bersih: jangan entry.")+
-((v.t==="BELI"||v.t==="JUAL")&&tempelRim(B,i)===v.d?"<br><b>Tempel rim:</b> candle di rim "+(v.d>0?"atas":"bawah")+", rim "+(v.d>0?"bawah":"atas")+" menjauhi SMA dan EMA.":"")+((v.t==="BELI"||v.t==="JUAL")&&!(e&&e.ok)&&tempelRim(B,i)!==v.d?"<br><b>Lolos sebagai lanjutan WAIT</b> (rim membuka, melebar, atau candle di rim dalam), bukan empat tahap penuh.":"")+(e&&v.d?"<br>"+["Dua candle searah","Rim membuka/melebar","Melintas atau menempel","SMA-EMA serasi"].map((t,q)=>(e.s[q]?"✓ ":"✗ ")+t).join("<br>"):"")}
+(v.t==="FLOPPY"&&datarPatah(B,i)?"<br><b>FLOPPY datar:</b> SMA, EMA dan rim mendatar serta patah-patah sebelum candle ini. Jangan BELI/JUAL.":"")+(v.t==="WAIT 9"?"<br><b>WAIT 9, tenaga terserap:</b> didahului ekor "+(v.d>0?"atas":"bawah")+" panjang dan candle lawan"+Object.entries(serap(B,i,v.d)||{}).filter(q=>q[1]).map(q=>({lebar:", SMA-EMA melebar",patah:", rim searah patah-patah",ragu:", rim lawan tidak yakin membuka"})[q[0]]).join("")+". Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.t==="WAIT 8"?"<br><b>WAIT 8:</b> menyentuh rim tanpa respon SMA, EMA dan rim lawan. Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.deret?"<br><b>Deret:</b> 3 candle searah, SMA dan EMA searah, rim lawan membengkok.":"")+(v.t==="WAIT 2"?"<br><b>WAIT 2:</b> jarak rim luar-dalam mengembang tajam, "+f(Math.abs(P.k-P.k2)*B.sd[i-2])+" menjadi "+f(Math.abs(P.k-P.k2)*B.sd[i])+". Jangan BELI/JUAL.":"")+(v.t==="FLOPPY"&&keriting(B,i)?"<br><b>FLOPPY keriting:</b> candle pendek, warna bolak-balik, rim atas dan bawah bergelombang. Jangan BELI/JUAL.":"")+(v.t==="WAIT 7"?"<br><b>WAIT 7:</b> candle panjang tanpa tenaga. SMA, EMA dan rim belum ikut bergerak. Rawan berbalik, jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.t==="WAIT 6"?"<br><b>WAIT 6:</b> SMA-EMA baru menyeberang dan langsung melebar "+celah(B,i).toFixed(2)+" ATR, laju SMA tertinggal dari EMA. Arah belum serasi, jangan BELI/JUAL.":"")+(v.t==="WAIT 5"?"<br><b>WAIT 5:</b> EMA dan SMA renggang "+celah(B,i).toFixed(2)+" ATR dan masih melebar saat candle panjang. Rawan balik menyamping, jangan BELI/JUAL.":"")+(v.t==="WAIT 4"?"<br><b>WAIT 4, tenaga palsu:</b> candle panjang tetapi rim "+(v.d>0?"bawah":"atas")+" tidak membuka ("+rimBuka(B,i,v.d).toFixed(2)+" ATR). Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.t==="WAIT 3"?"<br><b>WAIT 3:</b> "+pinbar(B,i,v.d)+" pin bar berekor "+(v.d>0?"atas":"bawah")+" dalam 5 candle. Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.serap?"<br><b>FLOPPY, tenaga terserap:</b> ekor panjang dan candle lawan mendahului, rim lawan menutup. Jangan "+(v.serap>0?"BELI":"JUAL")+".":v.d?"<br>Sudut rim lawan: "+n(v.d*(B.rim(-v.d,j)-B.rim(-v.d,i))/a)+" ATR per candle (positif = membuka)":"<br>Candle bolak-balik tanpa arah bersih: jangan entry.")+
+((v.t==="BELI"||v.t==="JUAL")&&tempelRim(B,i)===v.d?"<br><b>Tempel rim:</b> candle di rim "+(v.d>0?"atas":"bawah")+", rim "+(v.d>0?"bawah":"atas")+" menjauhi SMA dan EMA.":"")+((v.t==="BELI"||v.t==="JUAL")&&!v.deret&&!(e&&e.ok)&&tempelRim(B,i)!==v.d?"<br><b>Lolos sebagai lanjutan WAIT</b> (rim membuka, melebar, atau candle di rim dalam), bukan empat tahap penuh.":"")+(e&&v.d?"<br>"+["Dua candle searah","Rim membuka/melebar","Melintas atau menempel","SMA-EMA serasi"].map((t,q)=>(e.s[q]?"✓ ":"✗ ")+t).join("<br>"):"")}
 /* uji: masuk di open candle berikutnya, stop 1,5 ATR, target 3 ATR, spread dipotong */
 function empatUji(B){let n=0,tp=0,sl=0,buka=0,sum=0;const sp=SP[sym],last=C.length-2;
 for(let i=16;i<last;i++){const v=label4(B,i);if(!v||(v.t!=="BELI"&&v.t!=="JUAL"))continue;n++;const d=v.d,a=B.atr[i],e=C[i+1].o+(d>0?sp:0),stop=e-d*1.5*a,target=e+d*3*a,ask=d<0?sp:0;let r=null;
@@ -414,7 +478,7 @@ for(let j=i+1;j<=last;j++){if(d*((d>0?C[j].l:C[j].h)+ask-stop)<=0){r=-1;sl++;bre
 if(r===null)buka++;else sum+=r}return{n:n,tp:tp,sl:sl,buka:buka,rata:tp+sl?sum/(tp+sl):0}}
 function empatPanel(B){const i=C.length-2,v=empat(B,i),u=empatUji(B),
 nama=["Dua candle searah","Rim lawan membuka / band melebar","Melintas SMA-EMA atau menempel rim","SMA-EMA searah, rapat, candle serasi"];
-const L=label4(B,i),dz=Math.sign(C[i].c-C[i].o),st=L&&L.t==="WAIT 5"?"WAIT 5, EMA-SMA renggang":dz&&tenagaPalsu(B,i,dz)&&L&&L.t==="WAIT 4"?"WAIT 4, tenaga palsu":(v&&semu(B,i,v.d))||(flop(B,i)&&!tempelRim(B,i)&&!(v&&v.ok))?"FLOPPY, jangan entry":L?L.t+(L.d>0?" ▲":" ▼"):"belum ada sinyal";
+const L=label4(B,i),dz=Math.sign(C[i].c-C[i].o),st=L&&L.t==="WAIT 9"?"WAIT 9, tenaga terserap":L&&L.t==="WAIT 8"?"WAIT 8, sentuh rim tanpa respon":L&&L.t==="WAIT 7"?"WAIT 7, candle panjang tanpa tenaga":L&&L.t==="WAIT 6"?"WAIT 6, SMA-EMA baru cross dan melebar":L&&L.t==="WAIT 5"?"WAIT 5, EMA-SMA renggang":dz&&tenagaPalsu(B,i,dz)&&L&&L.t==="WAIT 4"?"WAIT 4, tenaga palsu":(v&&semu(B,i,v.d))||(flop(B,i)&&!tempelRim(B,i)&&!(v&&v.ok))?"FLOPPY, jangan entry":L?L.t+(L.d>0?" ▲":" ▼"):"belum ada sinyal";
 $("#e4t").innerHTML="<b>Empat tahap (candle terakhir yang close): "+st+"</b><br>"+(tempelRim(B,i)?"<span style='color:#2dd4a7'>✓ Tempel rim, rim lawan menjauh</span><br>":"")+(v?v.s.map((ok,n)=>"<span style='color:"+(ok?"#2dd4a7":"#ff5d73")+"'>"+(ok?"✓ ":"✗ ")+nama[n]+"</span>").join("<br>"):"Candle tanpa arah.")+
 "<br><b>Uji pada "+C.length+" candle dimuat:</b> "+u.n+" sinyal, target "+u.tp+", stop "+u.sl+", belum selesai "+u.buka+(u.tp+u.sl?", rata-rata "+sr(u.rata):"")+"<small>Stop 1,5 ATR, target 3 ATR, spread dipotong.</small>"}
 function empatCsv(){if(!LAST||C.length<14)return;const B=calc(C,RULE()),t="waktu_utc,open,high,low,close,sma,ema,rim_atas,rim_bawah,atr,sinyal\n"+C.slice(0,-1).map((k,i)=>{const v=label4(B,i);return[new Date(k.t*1000).toISOString(),k.o,k.h,k.l,k.c,B.sma[i].toFixed(3),B.ema[i].toFixed(3),B.rim(1,i).toFixed(3),B.rim(-1,i).toFixed(3),B.atr[i].toFixed(3),v?(v.t.startsWith("WAIT")?(/WAIT \d/.test(v.t)?v.t.replace(" ",""):"WAIT_"+(v.d>0?"BELI":"JUAL")):v.t):""].join(",")}).join("\n"),a=document.createElement("a");
@@ -916,4 +980,4 @@ $("#go").onclick=()=>{$("#start").hidden=true;requestAnimationFrame(()=>{CACHED&
 window.BandRadar={calc:calc,study:study};press();connect(true);setInterval(()=>{if(dirty&&!document.hidden){dirty=false;render();mtf()}},2000);setInterval(()=>{if(!document.hidden)scan()},30000);mtf();
 })();
 </script>
-/body></html>
+</body></html>
