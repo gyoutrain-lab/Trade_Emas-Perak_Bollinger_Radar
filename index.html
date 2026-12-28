@@ -330,15 +330,32 @@ function mengembang(B,i){if(i<22)return false;const r=B.sd.slice(i-20,i).reduce(
 /* WAIT 3: pin bar berulang. Ekor minimal setengah rentang candle, 1,5x badan dan 0,3 ATR; 2 kali atau lebih dalam 5 candle.
    Ekor atas (shooting star) menahan BELI, ekor bawah menahan JUAL. */
 function pinbar(B,i,d){let n=0;for(let j=Math.max(1,i-4);j<=i;j++){const k=C[j],w=d>0?k.h-Math.max(k.o,k.c):Math.min(k.o,k.c)-k.l;if(w>=.5*(k.h-k.l)&&w>=1.5*Math.abs(k.c-k.o)&&w>=.3*B.atr[j])n++}return n}
+/* BELI/JUAL tempel rim: candle searah close di rim dalam atau lebih luar, DAN rim lawan makin jauh dari SMA dan EMA */
+function tempelRim(B,i){const k=C[i],j=i-1,d=Math.sign(k.c-k.o);if(!d||i<22)return 0;
+return d*(k.c-(B.mid[i]+d*P.k2*B.sd[i]))>=0&&d*(B.sma[i]-B.rim(-d,i))>d*(B.sma[j]-B.rim(-d,j))&&d*(B.ema[i]-B.rim(-d,i))>d*(B.ema[j]-B.rim(-d,j))&&d*(B.ema[i]-B.ema[j])>0?d:0}
+/* floppy menahan BELI/JUAL, sebesar apa pun candlenya: warna bolak-balik DAN (SMA 6 candle masih melawan arah sinyal
+   lebih dari 0,25 ATR, atau 3x ganti warna tanpa gerak bersih) */
+function semu(B,i,d){if(i<16)return false;let g=0;for(let j=i-4;j<=i;j++)if((C[j].c>=C[j].o)!==(C[j-1].c>=C[j-1].o))g++;
+return(g>=2&&d*(B.sma[i]-B.sma[i-6])<-.25*B.atr[i])||(g>=3&&Math.abs(C[i].c-C[i-5].o)<1.5*B.atr[i])}
+/* WAIT 4, tenaga palsu: badan candle minimal 1,5x rata-rata 10 candle, tetapi rim lawan tetap atau menutup (bukan membuka) */
+function rimBuka(B,i,d){return d*(B.rim(-d,i-1)-B.rim(-d,i))/(B.atr[i]||1)}
+function palsu(B,i,d){if(i<12||d*(C[i].c-C[i].o)<=0)return false;const rata=C.slice(i-10,i).reduce((s,z)=>s+Math.abs(z.c-z.o),0)/10;
+return Math.abs(C[i].c-C[i].o)>=1.5*rata&&rimBuka(B,i,d)<.1}
+/* berlaku di candle itu dan satu candle sesudahnya selama rim lawan belum membuka */
+function tenagaPalsu(B,i,d){return palsu(B,i,d)||(palsu(B,i-1,d)&&rimBuka(B,i,d)<.1)}
 let LKEY="",LMAP={};
 function peta(B){const z=C[C.length-1],key=sym+gr+C.length+":"+z.t+":"+z.c+":"+P.n+":"+P.k+":"+P.k2+P.ctr+B.n;if(key===LKEY)return LMAP;LKEY=key;LMAP={};
 let tunggu=null,arah=0,fl=false;for(let i=16;i<C.length-1;i++){const v=empat(B,i),f=flop(B,i);
-if(f&&!(v&&v.ok)){if(!fl)LMAP[i]={t:"FLOPPY",d:0};fl=true;tunggu=null;arah=0;continue}fl=false;
+const t=tempelRim(B,i);
+if(f&&!t&&!(v&&v.ok)){if(!fl)LMAP[i]={t:"FLOPPY",d:0};fl=true;tunggu=null;arah=0;continue}fl=false;
 if(tunggu&&(i-tunggu.i>5||tunggu.d*(C[i].c-B.sma[i])<0))tunggu=null;
 if(arah&&arah*(C[i].c-B.ema[i])<0)arah=0;
-if(mengembang(B,i)){if(!mengembang(B,i-1))LMAP[i]={t:"WAIT 2",d:Math.sign(C[i].c-C[i].o)||1};tunggu=null;arah=0;continue}
-let d=v&&v.ok?v.d:0,asal;if(!d&&tunggu&&lanjut(B,i,tunggu.d)){d=tunggu.d;asal=tunggu.i-1}
-if(d&&pinbar(B,i,d)>=2){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 3"))LMAP[i]={t:"WAIT 3",d:d};tunggu=null;continue}
+if(mengembang(B,i)&&!t){if(!mengembang(B,i-1)||tempelRim(B,i-1))LMAP[i]={t:"WAIT 2",d:Math.sign(C[i].c-C[i].o)||1};tunggu=null;arah=0;continue}
+let d=v&&v.ok?v.d:t,asal;if(!d&&tunggu&&lanjut(B,i,tunggu.d)){d=tunggu.d;asal=tunggu.i-1}
+if(d&&!(t===d&&kuat(i))&&pinbar(B,i,d)>=2){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 3"))LMAP[i]={t:"WAIT 3",d:d};tunggu=null;continue}
+const dp=d||Math.sign(C[i].c-C[i].o);
+if(dp&&(palsu(B,i,dp)||(d&&tenagaPalsu(B,i,dp)))){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="WAIT 4"))LMAP[i]={t:"WAIT 4",d:dp};tunggu=null;continue}
+if(d&&semu(B,i,d)){if(![1,2,3].some(q=>LMAP[i-q]&&LMAP[i-q].t==="FLOPPY"))LMAP[i]={t:"FLOPPY",d:0};tunggu=null;arah=0;continue}
 if(d){if(d!==arah)LMAP[i]={t:d>0?"BELI":"JUAL",d:d,dari:asal};arah=d;tunggu=null;continue}
 const w=belok(B,i);if(w&&w!==arah&&!(tunggu&&tunggu.d===w)){tunggu={i:i,d:w};LMAP[i]={t:"WAIT",d:w}}}return LMAP}
 const label4=(B,i)=>peta(B)[i]||null;
@@ -383,8 +400,8 @@ function empatTeks(B,i){const v=label4(B,i),e=empat(B,i),j=i-1,a=B.atr[i]||1,n=z
 return"<b>"+v.t+(v.d?(v.d>0?" ▲":" ▼"):"")+"</b> · "+jam(C[i].t)+" · disorot "+(Math.min(C.length-1,i+1)-Math.min(v.dari===undefined?i-1:v.dari,i-1)+1)+" candle (sebelum, sinyal, sesudah)"+
 [j,i].map((z,q)=>"<br>Candle "+(q?"sinyal":"sebelumnya")+": O "+f(C[z].o)+" · H "+f(C[z].h)+" · L "+f(C[z].l)+" · C "+f(C[z].c)).join("")+
 "<br>SMA "+f(B.sma[i])+" ("+n(B.sma[i]-B.sma[j])+") · EMA "+f(B.ema[i])+" ("+n(B.ema[i]-B.ema[j])+")<br>Rim atas "+f(B.rim(1,i))+" ("+n(B.rim(1,i)-B.rim(1,j))+") · bawah "+f(B.rim(-1,i))+" ("+n(B.rim(-1,i)-B.rim(-1,j))+")"+
-(v.t==="WAIT 2"?"<br><b>WAIT 2:</b> jarak rim luar-dalam mengembang tajam, "+f(Math.abs(P.k-P.k2)*B.sd[i-2])+" menjadi "+f(Math.abs(P.k-P.k2)*B.sd[i])+". Jangan BELI/JUAL.":"")+(v.t==="WAIT 3"?"<br><b>WAIT 3:</b> "+pinbar(B,i,v.d)+" pin bar berekor "+(v.d>0?"atas":"bawah")+" dalam 5 candle. Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.d?"<br>Sudut rim lawan: "+n(v.d*(B.rim(-v.d,j)-B.rim(-v.d,i))/a)+" ATR per candle (positif = membuka)":"<br>Candle bolak-balik tanpa arah bersih: jangan entry.")+
-((v.t==="BELI"||v.t==="JUAL")&&!(e&&e.ok)?"<br><b>Lolos sebagai lanjutan WAIT</b> (rim membuka, melebar, atau candle di rim dalam), bukan empat tahap penuh.":"")+(e&&v.d?"<br>"+["Dua candle searah","Rim membuka/melebar","Melintas atau menempel","SMA-EMA serasi"].map((t,q)=>(e.s[q]?"✓ ":"✗ ")+t).join("<br>"):"")}
+(v.t==="WAIT 2"?"<br><b>WAIT 2:</b> jarak rim luar-dalam mengembang tajam, "+f(Math.abs(P.k-P.k2)*B.sd[i-2])+" menjadi "+f(Math.abs(P.k-P.k2)*B.sd[i])+". Jangan BELI/JUAL.":"")+(v.t==="WAIT 4"?"<br><b>WAIT 4, tenaga palsu:</b> candle panjang tetapi rim "+(v.d>0?"bawah":"atas")+" tidak membuka ("+rimBuka(B,i,v.d).toFixed(2)+" ATR). Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.t==="WAIT 3"?"<br><b>WAIT 3:</b> "+pinbar(B,i,v.d)+" pin bar berekor "+(v.d>0?"atas":"bawah")+" dalam 5 candle. Jangan "+(v.d>0?"BELI":"JUAL")+".":"")+(v.d?"<br>Sudut rim lawan: "+n(v.d*(B.rim(-v.d,j)-B.rim(-v.d,i))/a)+" ATR per candle (positif = membuka)":"<br>Candle bolak-balik tanpa arah bersih: jangan entry.")+
+((v.t==="BELI"||v.t==="JUAL")&&tempelRim(B,i)===v.d?"<br><b>Tempel rim:</b> candle di rim "+(v.d>0?"atas":"bawah")+", rim "+(v.d>0?"bawah":"atas")+" menjauhi SMA dan EMA.":"")+((v.t==="BELI"||v.t==="JUAL")&&!(e&&e.ok)&&tempelRim(B,i)!==v.d?"<br><b>Lolos sebagai lanjutan WAIT</b> (rim membuka, melebar, atau candle di rim dalam), bukan empat tahap penuh.":"")+(e&&v.d?"<br>"+["Dua candle searah","Rim membuka/melebar","Melintas atau menempel","SMA-EMA serasi"].map((t,q)=>(e.s[q]?"✓ ":"✗ ")+t).join("<br>"):"")}
 /* uji: masuk di open candle berikutnya, stop 1,5 ATR, target 3 ATR, spread dipotong */
 function empatUji(B){let n=0,tp=0,sl=0,buka=0,sum=0;const sp=SP[sym],last=C.length-2;
 for(let i=16;i<last;i++){const v=label4(B,i);if(!v||(v.t!=="BELI"&&v.t!=="JUAL"))continue;n++;const d=v.d,a=B.atr[i],e=C[i+1].o+(d>0?sp:0),stop=e-d*1.5*a,target=e+d*3*a,ask=d<0?sp:0;let r=null;
@@ -392,8 +409,8 @@ for(let j=i+1;j<=last;j++){if(d*((d>0?C[j].l:C[j].h)+ask-stop)<=0){r=-1;sl++;bre
 if(r===null)buka++;else sum+=r}return{n:n,tp:tp,sl:sl,buka:buka,rata:tp+sl?sum/(tp+sl):0}}
 function empatPanel(B){const i=C.length-2,v=empat(B,i),u=empatUji(B),
 nama=["Dua candle searah","Rim lawan membuka / band melebar","Melintas SMA-EMA atau menempel rim","SMA-EMA searah, rapat, candle serasi"];
-const L=label4(B,i),st=flop(B,i)&&!(v&&v.ok)?"FLOPPY, jangan entry":L?L.t+(L.d>0?" ▲":" ▼"):"belum ada sinyal";
-$("#e4t").innerHTML="<b>Empat tahap (candle terakhir yang close): "+st+"</b><br>"+(v?v.s.map((ok,n)=>"<span style='color:"+(ok?"#2dd4a7":"#ff5d73")+"'>"+(ok?"✓ ":"✗ ")+nama[n]+"</span>").join("<br>"):"Candle tanpa arah.")+
+const L=label4(B,i),dz=Math.sign(C[i].c-C[i].o),st=dz&&tenagaPalsu(B,i,dz)&&L&&L.t==="WAIT 4"?"WAIT 4, tenaga palsu":(v&&semu(B,i,v.d))||(flop(B,i)&&!tempelRim(B,i)&&!(v&&v.ok))?"FLOPPY, jangan entry":L?L.t+(L.d>0?" ▲":" ▼"):"belum ada sinyal";
+$("#e4t").innerHTML="<b>Empat tahap (candle terakhir yang close): "+st+"</b><br>"+(tempelRim(B,i)?"<span style='color:#2dd4a7'>✓ Tempel rim, rim lawan menjauh</span><br>":"")+(v?v.s.map((ok,n)=>"<span style='color:"+(ok?"#2dd4a7":"#ff5d73")+"'>"+(ok?"✓ ":"✗ ")+nama[n]+"</span>").join("<br>"):"Candle tanpa arah.")+
 "<br><b>Uji pada "+C.length+" candle dimuat:</b> "+u.n+" sinyal, target "+u.tp+", stop "+u.sl+", belum selesai "+u.buka+(u.tp+u.sl?", rata-rata "+sr(u.rata):"")+"<small>Stop 1,5 ATR, target 3 ATR, spread dipotong.</small>"}
 function empatCsv(){if(!LAST||C.length<14)return;const B=calc(C,RULE()),t="waktu_utc,open,high,low,close,sma,ema,rim_atas,rim_bawah,atr,sinyal\n"+C.slice(0,-1).map((k,i)=>{const v=label4(B,i);return[new Date(k.t*1000).toISOString(),k.o,k.h,k.l,k.c,B.sma[i].toFixed(3),B.ema[i].toFixed(3),B.rim(1,i).toFixed(3),B.rim(-1,i).toFixed(3),B.atr[i].toFixed(3),v?(v.t.startsWith("WAIT")?(/WAIT \d/.test(v.t)?v.t.replace(" ",""):"WAIT_"+(v.d>0?"BELI":"JUAL")):v.t):""].join(",")}).join("\n"),a=document.createElement("a");
 a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="candle_"+sym+"_"+gr+"s.csv";document.body.append(a);a.click();a.remove()}
