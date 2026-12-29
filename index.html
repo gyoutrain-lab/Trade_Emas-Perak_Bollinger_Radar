@@ -239,10 +239,10 @@ const hk=EC.key+jurnal().length;if(hk!==HKEY){HKEY=hk;riwayat(E)}
 berjalan(B);const H=E.ok?E.hist:[];LAST=[B,H,d&&L?d:0,goal,R];draw(...LAST);reader(B,n);empatPanel(B)}catch(e){$("#w").textContent="Kesalahan: "+e.message}}
 function draw(B,H,d,goal,R){const cv=$("#c"),W=cv.clientWidth,h=cv.clientHeight||340,r=EXP||window.devicePixelRatio||1;cv.width=W*r;cv.height=h*r;const x=cv.getContext("2d");x.scale(r,r);if(VX.off&&VX.t)for(let i=C.length-1;i>=0&&C[i].t>VX.t;i--)VX.off++;VX.t=C[C.length-1].t;
 const m=Math.min(C.length,VX.m||(W<500?45:80));VX.off=Math.max(0,Math.min(C.length-m,VX.off));const o=C.length-m-VX.off,E=o+m,V=C.slice(o,E),band=(k,d)=>V.map((_,i)=>B.mid[o+i]+d*k*B.sd[o+i]),up=band(P.k,1),dn=band(P.k,-1),up2=band(P.k2,1),dn2=band(P.k2,-1),pj=!VX.off&&on("proj")?proj(B):null,all=V.flatMap(k=>[k.h,k.l]).concat(up,dn,up2,dn2,d&&!VX.off?[goal]:[],pj?pj.ys:[]),sl=SEL&&V.some(k=>k.t>=SEL.t&&k.t<=SEL.tx)?[SEL.sl,SEL.tp]:[],hi=Math.max(...all,...sl),lo=Math.min(...all,...sl),Y=p=>16+(hi-p)/(hi-lo||1)*(h-32),bw=(W-56)/(m+(pj?HZ:0)),X=i=>i*bw+bw/2;
-G={o:o,bw:bw,m:m,h:h,top:hi,bot:lo};$("#zinfo").textContent=m+" candle tampil"+(VX.off?", "+VX.off+" candle di belakang yang terbaru":", sampai candle terbaru");const line=(a,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();a.forEach((p,i)=>i?x.lineTo(X(i),Y(p)):x.moveTo(X(i),Y(p)));x.stroke()};if(on("up")){line(up,"#4fc3f7",2);line(dn,"#4fc3f7",2)}if(on("in")){line(up2,"#a99bff",1.3);line(dn2,"#a99bff",1.3)}x.setLineDash([3,4]);on("sma")&&line(V.map((_,i)=>B.sma[o+i]),"#8a7a5a",1);x.setLineDash([]);on("ema")&&line(V.map((_,i)=>B.ema[o+i]),"#ffb454",2);on("e5")&&line(V.map((_,i)=>B.e5[o+i]),"#ff8fd0",1);x.font="700 11px system-ui";x.textAlign="center";x.fillStyle="#ffffff";for(let i=o;on("j")&&bw>=5&&i<Math.min(E,C.length-1);i++){const j=tired(B,i);if(j&&tired(B,i-1)!==j)x.fillText("J",X(i-o),j>0?Y(C[i].h)-4:Y(C[i].l)+12)}x.fillStyle="#ffb454";x.textAlign="center";x.font="14px system-ui";turns(B).filter(t=>t.i>=o&&t.i<E&&bw>=4&&on("turn")).forEach(t=>x.fillText("◆",X(t.i-o),t.d>0?Y(C[t.i].l)+52:Y(C[t.i].h)-38));
+KOTAK=[];G={o:o,bw:bw,m:m,h:h,top:hi,bot:lo};$("#zinfo").textContent=m+" candle tampil"+(VX.off?", "+VX.off+" candle di belakang yang terbaru":", sampai candle terbaru");const line=(a,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();a.forEach((p,i)=>i?x.lineTo(X(i),Y(p)):x.moveTo(X(i),Y(p)));x.stroke()};if(on("up")){line(up,"#4fc3f7",2);line(dn,"#4fc3f7",2)}if(on("in")){line(up2,"#a99bff",1.3);line(dn2,"#a99bff",1.3)}x.setLineDash([3,4]);on("sma")&&line(V.map((_,i)=>B.sma[o+i]),"#8a7a5a",1);x.setLineDash([]);on("ema")&&line(V.map((_,i)=>B.ema[o+i]),"#ffb454",2);on("e5")&&line(V.map((_,i)=>B.e5[o+i]),"#ff8fd0",1);x.font="700 11px system-ui";x.textAlign="center";x.fillStyle="#ffffff";for(let i=o;on("j")&&bw>=5&&i<Math.min(E,C.length-1);i++){const j=tired(B,i);if(j&&tired(B,i-1)!==j)x.fillText("J",X(i-o),j>0?Y(C[i].h)-4:Y(C[i].l)+12)}x.fillStyle="#ffb454";x.textAlign="center";x.font="14px system-ui";turns(B).filter(t=>t.i>=o&&t.i<E&&bw>=4&&on("turn")).forEach(t=>x.fillText("◆",X(t.i-o),t.d>0?Y(C[t.i].l)+52:Y(C[t.i].h)-38));
 if(on("rim"))V.forEach((k,i)=>{const d=hugAt(B,C,o+i);if(!d)return;const st=prof(B,C,o+i).k,w=Math.max(3,bw);x.fillStyle=(d>0?"rgba(45,212,167,":"rgba(255,93,115,")+(.1+.08*st)+")";x.fillRect(X(i)-w/2,Y(k.h)-4,w,Y(k.l)-Y(k.h)+8);x.fillStyle=d>0?"#2dd4a7":"#ff5d73";x.fillRect(X(i)-w/2,d>0?Y(k.h)-4:Y(k.l)+2,w,2)});
 smcDraw(x,X,Y,o,E,W,B);if(pj)projDraw(x,X,Y,m,bw,W,pj);V.forEach((k,i)=>{x.fillStyle=k.c>=k.o?"#2dd4a7":"#ff5d73";x.fillRect(X(i),Y(k.h),1,Math.max(1,Y(k.l)-Y(k.h)));x.fillRect(X(i)-Math.max(1,bw*.7)/2,Y(Math.max(k.o,k.c)),Math.max(1,bw*.7),Math.max(1,Math.abs(Y(k.o)-Y(k.c))))});
-x.font="700 13px system-ui";x.textAlign="center";H.filter(s=>s.i>=o&&s.i<E&&on("sig")&&!on("kuat3")&&!syaratTren(B,s.i,s.d)).forEach(s=>{x.fillStyle=s.d>0?"#2dd4a7":"#ff5d73";x.fillText(s.d>0?"▲":"▼",X(s.i-o),Y(s.d>0?C[s.i].l:C[s.i].h)+(s.d>0?16:-6))});
+x.font="700 13px system-ui";x.textAlign="center";H.filter(s=>s.i>=o&&s.i<E&&on("sig")&&!on("kuat3")&&!syaratTren(B,s.i,s.d)).forEach(s=>{KOTAK.push({x:X(s.i-o)-9,y:Y(s.d>0?C[s.i].l:C[s.i].h)+(s.d>0?4:-19),w:18,h:16,i:s.i,d:s.d});x.fillStyle=s.d>0?"#2dd4a7":"#ff5d73";x.fillText(s.d>0?"▲":"▼",X(s.i-o),Y(s.d>0?C[s.i].l:C[s.i].h)+(s.d>0?16:-6))});
 marks(x,B,X,Y);lcMark(x,X,Y,o,E);if(on("vp")){const v=cxLevels();if(v)[["POC",v.poc,"#ffffff"],["VAH",v.vah,"#8fa3d9"],["VAL",v.val,"#8fa3d9"]].forEach(a=>{const y=Y(a[1]);if(y<12||y>h-12)return;x.strokeStyle=x.fillStyle=a[2];x.globalAlpha=.55;x.setLineDash([8,5]);x.beginPath();x.moveTo(0,y);x.lineTo(W-56,y);x.stroke();x.setLineDash([]);x.textAlign="left";x.font="10px system-ui";x.fillText(a[0],2,y-3);x.globalAlpha=1})}
 if(on("konf")&&!on("kuat3"))KS.forEach(S=>{const i=S.i+1;if(i<o||i>=E)return;const y=S.d>0?Y(C[i].l)+22:Y(C[i].h)-22;x.fillStyle=S.d>0?"#2dd4a7":"#ff5d73";x.beginPath();x.arc(X(i-o),y,7,0,7);x.fill();x.fillStyle="#070b15";x.textAlign="center";x.font="700 10px system-ui";x.fillText("K",X(i-o),y+3.5)});x.textAlign="left";x.font="11px system-ui";x.fillStyle="#93a1c0";if(!VX.off)x.fillText(f(C[C.length-1].c),W-52,Y(C[C.length-1].c));for(let i=0;i<5;i++){const p=hi-(hi-lo)*i/4;if(VX.off||Math.abs(Y(p)-Y(C[C.length-1].c))>12)x.fillText(f(p),W-52,Y(p)+4)}if(d&&!VX.off&&on("tgt")){x.strokeStyle=x.fillStyle="#c9a8ff";x.setLineDash([6,4]);x.beginPath();x.moveTo(0,Y(goal));x.lineTo(W-56,Y(goal));x.stroke();x.setLineDash([]);x.fillText("Target",W-52,Y(goal))}
 if(SEL){const a=C.findIndex(k=>k.t===SEL.t),z=C.findIndex(k=>k.t===SEL.tx);if(a>=0&&z>=0&&z>=o&&a<E)[["Entry",SEL.e,"#ffffff"],["SL",SEL.sl,"#ff5d73"],["TP",SEL.tp,"#2dd4a7"]].forEach(q=>{const y=Y(q[1]);x.strokeStyle=x.fillStyle=q[2];x.setLineDash([5,3]);x.beginPath();x.moveTo(X(a-o)-bw/2,y);x.lineTo(X(z-o)+bw/2,y);x.stroke();x.setLineDash([]);x.font="700 10px system-ui";x.textAlign="left";x.fillText(q[0],Math.min(W-90,X(z-o)+bw),y+3)})}
@@ -567,10 +567,23 @@ document.addEventListener("click",e=>{if(e.target.id==="ajarBersih"){try{localSt
 if(e.target.id==="ajarUrung"&&URUT.length){const[k,l]=URUT.pop();if(l===undefined)delete MIRIP[k];else MIRIP[k]=l;simpanMirip();kabar("Ketukan terakhir dibatalkan.")}});
 /* Sinyal BELI/JUAL hanya untuk tren. Sideways (aturan FLOPPY yang sudah ada) menjadi FLOPPY; doji/pin menjadi WAIT. Centang di tabel aturan tetap berlaku. */
 const SIDEWAYS={datar:"SMA dan EMA sideways",patah:"SMA dan EMA patah-patah",keriting:"band keriting"},BENTUK={doji:"candle doji",pin:"candle pin"};
+/* rim firm: 10 candle terakhir tanpa ombak (berbalik arah) dan tanpa patahan tajam. Ambang sama dengan mutu(): 0,03 dan 0,2 ATR.
+   Rim seberang boleh berbelok pada 2 langkah terakhir, karena itulah saat membuka. */
+function tidakFirm(B,i,d){const a=B.atr[i]||1,G4=GARIS(B),sisi=d>0?[0,2]:[1,3],seberang=d>0?[1,3]:[0,2],g=[],
+langkah=(f,akhir)=>{const m=[];for(let j=i-9;j<=akhir;j++)m.push((f(j)-f(j-1))/a);return m},
+patah=m=>m.some((v,n)=>n&&Math.abs(v-m[n-1])>.2),balik=m=>{let p=0,r=0;for(const v of m){const t=Math.abs(v)<.03?0:Math.sign(v);if(p&&t&&t!==p)r++;if(t)p=t}return r};
+const searah=[...sisi,4,5].map(n=>langkah(G4[n][1],i));
+if(searah.some(m=>m.some(v=>d*v<=-.03)))g.push("rim/SMA/EMA berombak");
+if(searah.some(patah))g.push("rim/SMA/EMA patah tajam");
+const lw=seberang.map(n=>langkah(G4[n][1],i-2));
+if(lw.some(m=>balik(m)>=2))g.push("rim seberang berombak");if(lw.some(patah))g.push("rim seberang patah tajam");return g}
+const mekarSah=(B,m)=>!syaratTren(B,m.q,m.d);
 function syaratTren(B,i,d){if(i<30||!d)return null;const v=tabel(B,i,d),g=v?v.x:[],s=g.filter(z=>SIDEWAYS[z]).map(z=>SIDEWAYS[z]);
 if(GARIS(B).slice(0,6).some(q=>mutu(B,q[1],i).q===2))s.push("rim/SMA/EMA bergelombang keriting");
-if(d*(B.sma[i]-B.sma[i-1])<=0||d*(B.ema[i]-B.ema[i-1])<=0)s.push("SMA dan EMA tidak searah sinyal");
+const jalur=[j=>B.sma[j],j=>B.ema[j],j=>B.sma[j]+d*P.k*B.sd[j],j=>B.sma[j]+d*P.k2*B.sd[j]];
+if(!jalur.every(g=>[i,i-1,i-2].every(j=>d*(g(j)-g(j-1))>0)))s.push("SMA, EMA dan rim luar-dalam belum searah 3 candle berturut-turut");
 if(flop(B,i))s.push("warna bolak-balik tanpa gerak bersih");if(datarPatah(B,i))s.push("SMA, EMA dan rim datar");if(keriting(B,i)&&!s.includes(SIDEWAYS.keriting))s.push(SIDEWAYS.keriting);
+s.push(...tidakFirm(B,i,d));
 if(s.length)return{t:"FLOPPY",d:0,why:s.join(", ")};
 const b=g.filter(z=>BENTUK[z]).map(z=>BENTUK[z]);if(d*(C[i].c-C[i].o)<=0)b.push("warna candle berlawanan");return b.length?{t:"WAIT",d:d,why:b.join(", ")}:null}
 function peta(B){const z=C[C.length-1],key=sym+gr+C.length+":"+z.t+":"+z.c+":"+P.n+":"+P.k+":"+P.k2+P.ctr+B.n+JSON.stringify(A)+JSON.stringify(MANUAL)+on("kuat3")+JSON.stringify(MIRIP);if(key===LKEY)return LMAP;LKEY=key;LMAP={};
@@ -582,8 +595,10 @@ const d=Math.sign(C[i].c-C[i].o),n=tingkat3(B,i,d,d===arah3?lv:0);if(!n)continue
 if(d!==arah3||n!==lv)LMAP[i]={t:(d>0?"BELI ":"JUAL ")+NAMA3[n],d:d,tabel:true,lv:n,sudut:rimBuka(B,i,d)>=KUAT.tajam?"tajam":"tumpul"};arah3=d;lv=n;TIGA={d:d,lv:n,i:i}}
 if(TIGA&&(!arah3||(arah3*(C[C.length-2].c-B.ema[C.length-2])<0)))TIGA=null;
 for(let i=30;i<C.length-1;i++){const d=Math.sign(C[i].c-C[i].o),m=MIRIP[ciriSama(B,i,d)];if(m===undefined)continue;
-if(!m){delete LMAP[i];if(TIGA&&TIGA.i===i)TIGA=null}else if(!LMAP[i]||LMAP[i].d!==m){LMAP[i]={t:(m>0?"BELI":"JUAL")+" \u270E",d:m,tabel:true};if(i===C.length-2)TIGA={d:m,lv:0,i:i}}}}
+if(!m){delete LMAP[i];if(TIGA&&TIGA.i===i)TIGA=null}else if(!LMAP[i]||LMAP[i].d!==m){LMAP[i]={t:(m>0?"BELI":"JUAL")+" \u270E",d:m,tabel:true,ajar:true};if(i===C.length-2)TIGA={d:m,lv:0,i:i}}}}
 for(let i=30;i<C.length-1;i++){const m=MANUAL[kunciM(i)];if(m===0)delete LMAP[i];else if(m)LMAP[i]={t:(m>0?"BELI":"JUAL")+" \u270E",d:m,tabel:true}}
+/* sinyal dari aturan ajar hanya muncul bila syarat Strong terpenuhi bersamaan */
+for(const k in LMAP){const i=+k;if(LMAP[k].ajar&&!dasar3(B,i,LMAP[k].d)){delete LMAP[k];if(TIGA&&TIGA.i===i)TIGA=null}}
 for(const k in LMAP){const i=+k,L=LMAP[k];if(!/^(BELI|JUAL)/.test(L.t))continue;const g=syaratTren(B,i,L.d);if(g){LMAP[k]=g;if(TIGA&&TIGA.i===i)TIGA=null}}
 if(TIGA){const g=syaratTren(B,C.length-2,TIGA.d);if(g&&g.t==="FLOPPY")TIGA=null}
 return LMAP}
@@ -594,7 +609,7 @@ for(let i=Math.max(16,o+1);i<Math.min(E,C.length-1);i++){const v=label4(B,i);if(
 const col=v.d&&!v.t.startsWith("WAIT")?warna(v.d):v.t.startsWith("WAIT")?"#f5b942":"#93a1c0",t=v.t+(v.d&&!/WAIT \d/.test(v.t)?(v.d>0?" ▲":" ▼"):""),
 top=Math.min(Y(C[i].h),Y(C[i-1].h))-4,bot=Math.max(Y(C[i].l),Y(C[i-1].l))+4,px=X(i-o),w=x.measureText(t).width+8,y=v.d<0?top-22:bot+6;
 if(v.d){x.strokeStyle=col;x.lineWidth=v.t.startsWith("WAIT")?1:2;x.strokeRect(X(i-1-o)-G.bw/2,top,2*G.bw,bot-top)}
-let ly=y;while(pakai.some(q=>Math.abs(q.x-px)<(q.w+w)/2+2&&Math.abs(q.y-ly)<18))ly+=v.d<0?-18:18;pakai.push({x:px,y:ly,w:w});x.fillStyle=col;x.fillRect(px-w/2,ly,w,16);x.fillStyle="#070b15";x.fillText(t,px,ly+12)}x.restore()}
+let ly=y;while(pakai.some(q=>Math.abs(q.x-px)<(q.w+w)/2+2&&Math.abs(q.y-ly)<18))ly+=v.d<0?-18:18;pakai.push({x:px,y:ly,w:w});KOTAK.push({x:px-w/2,y:ly,w:w,h:16,i:i,d:v.d||Math.sign(C[i].c-C[i].o)||1});x.fillStyle=col;x.fillRect(px-w/2,ly,w,16);x.fillStyle="#070b15";x.fillText(t,px,ly+12)}x.restore()}
 /* gaya sorotan SMA/EMA versi 13, dipotong tepat pada candle pembentuk sinyal: dari..i */
 function empatSorot(x,B,X,Y,o,E,i){const v=label4(B,i);if(!v||i<o+1||i>=E)return;const c=v.t.startsWith("WAIT")?"#f5b942":v.d?warna(v.d):"#93a1c0",
 dari=Math.max(o,v.dari===undefined?i-1:Math.min(v.dari,i-1)),ke=Math.min(E-1,C.length-1,i+1),kiri=X(dari-o)-G.bw/2,kanan=X(ke-o)+G.bw/2,a=Math.max(0,dari-1),z=Math.min(C.length-1,ke+1);
@@ -684,7 +699,7 @@ $("#konf").innerHTML=h+"<small>Uji memakai formasi, profil, dan konfirmasi saja;
 function reader(B,n){lastInfo(B);confirm(B,n);radar(B,n);layers(B,n);record(B,n);const t=turns(B).pop(),slope=(B.ema[n]-B.ema[n-1])/(B.atr[n]||1),dir=slope>.05?"naik":slope<-.05?"turun":"mendatar";const R=$("#read"),h=shape(B,C,n),F=flow(C,n,h.a);R.innerHTML="<b>EMA "+P.n+": "+dir+"</b>"+(t?" · berganti "+(t.d>0?"naik":"turun")+" "+(n-t.i)+" candle lalu":"")+"<br><b>Kapasitas "+zone(B,n)+"</b><br><br><b>Candle terakhir yang sudah close</b><br>"+INFO[h.type][0]+" · "+h.pos+(h.pb?" · pullback":"")+"<br>"+(F?"Tekanan tick: beli "+F.buy+", jual "+F.sell:"Menunggu data tick")+"<small>Proxy dari arah tick, bukan volume bursa. Tidak bisa menunjukkan siapa pelakunya.</small>";
 let m=0,ins=0,two=0,prev=0;for(let i=P.n;i<C.length-1;i++){const s=C[i].c>B.rim(1,i)?1:C[i].c<B.rim(-1,i)?-1:0;m++;if(!s)ins++;else if(s===prev)two++;prev=s}$("#why").innerHTML="<b>Mengapa lebih sering di dalam band?</b><br>Di data ini: "+Math.round(ins/m*100)+"% close di dalam band, "+Math.round((m-ins)/m*100)+"% di luar, hanya "+Math.round(two/m*100)+"% di luar dua kali berturut pada sisi yang sama.<small>Band dibuat dari rata-rata dan sebaran harga itu sendiri, jadi sebagian besar close memang jatuh di dalamnya. Menempel rim butuh dorongan searah yang terus mempercepat. Deviasi lebih besar membuat candle makin jarang sampai ke tepi.</small>"}
 /* ==== Sorotan pointer: zona entry di rim, arah di candle terakhir ==== */
-let FOC=null;
+let FOC=null,KOTAK=[];
 const G2="#2dd4a7",R2="#ff5d73",A2="#f5b942",wd=d=>d>0?"BELI":"JUAL";
 function dukung(B){const g=gate(B);if(!g)return null;const n=C.length-2,d=g.d,z=smc(C,B),j=proj(B),now=Date.now()/1000,
 rimOk=!!(g.it[0].ok&&g.it[1].ok),stale=CACHED||now-C[n+1].t>gr*3,news=EV.find(e=>Math.abs(e.t-now)<900),
@@ -711,7 +726,7 @@ const base=C.slice(-200),L=base.length-1,at=B.atr[C.length-2]||1;
 for(const d of[1,-1])for(let st=0;st<=60;st++){const c=k.o+d*st*.05*at,a=base.slice(0,L).concat({t:k.t,o:k.o,c:c,h:Math.max(k.h,c),l:Math.min(k.l,c)}),b=calc(a,RULE());
 if(tempel(a,b,d,L)&&buka(b,d,L)>=.03&&buka(b,d,L)-buka(b,d,L-1)>=.15){TRG[d]=c;break}}return TRG}
 const warna=d=>d>0?"#2dd4a7":"#ff5d73";
-function mekarGambar(x,B,X,Y,o,E,W,h){x.save();mekarList(B).forEach(m=>{if(m.p<o||m.p>=E)return;x.strokeStyle=warna(m.d);x.lineWidth=1.5;x.beginPath();x.arc(X(m.p-o),Y(B.rim(-m.d,m.p)),4,0,7);x.stroke()});
+function mekarGambar(x,B,X,Y,o,E,W,h){x.save();mekarList(B).forEach(m=>{if(m.p<o||m.p>=E)return;KOTAK.push({x:X(m.p-o)-10,y:Y(B.rim(-m.d,m.p))-10,w:20,h:20,i:m.q,d:m.d,m:m});x.strokeStyle=warna(m.d);x.lineWidth=1.5;x.beginPath();x.arc(X(m.p-o),Y(B.rim(-m.d,m.p)),4,0,7);x.stroke()});
 if(!VX.off){const T=pemicu(B),x0=Math.min(X(G.m-1)+G.bw/2,W-110);x.font="700 10px system-ui";x.textAlign="left";x.lineWidth=1.5;for(const d of[1,-1])if(T[d]!==undefined){const y=Math.max(22,Math.min(h-20,Y(T[d])));x.strokeStyle=x.fillStyle=warna(d);x.setLineDash([2,3]);x.beginPath();x.moveTo(x0,y);x.lineTo(W-56,y);x.stroke();x.fillText((d>0?"▲ mekar ":"▼ mekar ")+f(T[d]),x0+2,y+(d>0?-4:12))}}x.restore()}
 function mekarSorot(x,B,X,Y,o,E,m){const c=warna(m.d),live=m.q===C.length-1,a=Math.max(o,m.q-1),z=Math.min(E-1,C.length-1,m.q+1);x.save();x.shadowBlur=12;x.lineCap=x.lineJoin="round";x.strokeStyle=x.shadowColor=x.fillStyle=c;x.setLineDash(live?[6,5]:[]);
 for(const side of[m.d,-m.d]){x.lineWidth=side===m.d?3:6;x.beginPath();for(let i=a;i<=z;i++){const px=X(i-o),py=Y(B.rim(side,i));i>a?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
@@ -795,7 +810,45 @@ if(i>=C.length-2&&y>=Y(C[i].h)-tol&&y<=Y(C[i].l)+tol)return{type:"last"};
 if(i>=MAN*3){const M=maDat();if(Math.min(Math.abs(y-Y(M.S[i])),Math.abs(y-Y(M.E[i])))<=tol)return{type:"ma",i:i}}
 const M2=cariMekar(B,i,y,tol,Y,false);if(M2)return M2;
 let best=null;[["up",P.k],["in",P.k2]].forEach(([key,k])=>{if(on(key))[1,-1].forEach(d=>{const q=Math.abs(y-Y(B.mid[i]+d*k*B.sd[i]));if(q<=tol&&(!best||q<best.q))best={type:"rim",d:d,k:k,q:q}})});return best}
-function fokus(x,B,X,Y,o,E){if(!HL||!FOC||$("#tip").hidden)return;if(FOC.type==="empat"){empatSorot(x,B,X,Y,o,E,FOC.i);return}if(FOC.type==="mekar"){mekarSorot(x,B,X,Y,o,E,FOC.m);return}if(FOC.type==="ma"){maSorot(x,B,X,Y,o,E,FOC.i);return}if(FOC.type==="picu"||FOC.type==="gejala")return;const a=dukung(B);if(!a)return;const n=a.n,d=a.d,c=a.col,bw=G.bw;x.save();x.lineCap="round";
+/* ==== Kriteria pembentuk sinyal: dipakai tooltip dan efek nyala ==== */
+function kriteria(B,i,d){const t=tabel(B,i,d),x=t?t.x:[],tiga=g=>[i,i-1,i-2].every(j=>d*(g(j)-g(j-1))>0),garis=GARIS(B),
+sma=j=>B.sma[j],ema=j=>B.ema[j],luar=j=>B.sma[j]+d*P.k*B.sd[j],dalam=j=>B.sma[j]+d*P.k2*B.sd[j],lawan=j=>B.sma[j]-d*P.k*B.sd[j],
+w=rimBuka(B,i,d),keriting6=garis.slice(0,6).filter(q=>mutu(B,q[1],i).q===2).map(q=>q[0]);
+return[
+{n:"Dua candle searah",ok:[i-1,i].every(j=>d*(C[j].c-C[j].o)>0)},
+{n:"Candle bukan doji atau pin",ok:!x.includes("doji")&&!x.includes("pin")},
+{n:"SMA searah 3 candle",ok:tiga(sma),g:sma},
+{n:"EMA searah 3 candle",ok:tiga(ema),g:ema},
+{n:"Rim luar searah 3 candle",ok:tiga(luar),g:luar},
+{n:"Rim dalam searah 3 candle",ok:tiga(dalam),g:dalam},
+{n:"Rim seberang membuka"+(w>0?" (sudut "+(w>=KUAT.tajam?"tajam":"tumpul")+")":""),ok:w>0,g:lawan},
+{n:"Tidak keriting"+(keriting6.length?" (keriting: "+keriting6.join(", ")+")":""),ok:!keriting6.length},
+{n:"Rim firm, tidak berombak atau patah (10 candle)"+(tidakFirm(B,i,d).length?": "+tidakFirm(B,i,d).join(", "):""),ok:!tidakFirm(B,i,d).length},
+{n:"Tidak sideways",ok:!["datar","patah","keriting"].some(z=>x.includes(z))&&!datarPatah(B,i)&&!keriting(B,i)&&!flop(B,i)},
+{n:"Syarat Strong lengkap",ok:dasar3(B,i,d)}]}
+function kritTeks(B,i,d){const v=label4(B,i),ya=v&&v.d===d&&/^(BELI|JUAL)/.test(v.t);
+const g=!ya&&syaratTren(B,i,d);return"<b style='color:"+warna(d)+"'>Kriteria "+wd(d)+"</b> · "+jam(C[i].t)+"<br>Status: <b>"+(ya?v.t:"bukan sinyal"+(g?" ("+g.t+": "+g.why+")":v&&v.why?" ("+v.t+": "+v.why+")":""))+"</b>"+kriteria(B,i,d).map(k=>"<br><span style='color:"+(k.ok?"#2dd4a7":"#ff5d73")+"'>"+(k.ok?"✓ ":"✗ ")+k.n+"</span>").join("")}
+function kritSorot(x,B,X,Y,o,E,F){const i=F.i,d=F.d;if(i<o||i>=E)return;const K=kriteria(B,i,d),W=x.canvas.clientWidth,H=x.canvas.clientHeight,
+jalur=(g,a,z,X,Y,w,col)=>{x.strokeStyle=x.shadowColor=col;x.lineWidth=w;x.beginPath();for(let j=a;j<=z;j++)j>a?x.lineTo(X(j),Y(g(j))):x.moveTo(X(j),Y(g(j)));x.stroke()},
+warnaK=k=>k.ok?"#2dd4a7":"#ff5d73",px=X(i-o),sisi=Math.max(12,Math.ceil(70/G.bw)),a=Math.max(o,i-sisi),z=Math.min(E-1,C.length-1,i+Math.max(2,Math.ceil(20/G.bw)));
+x.save();x.lineCap=x.lineJoin="round";x.shadowBlur=0;
+/* redupkan chart di luar bagian yang berpengaruh */
+const kiri=X(a-o)-G.bw/2,kanan=X(z-o)+G.bw/2;x.fillStyle="#04060dbb";x.fillRect(0,0,Math.max(0,kiri),H);x.fillRect(kanan,0,Math.max(0,W-56-kanan),H);
+x.fillStyle=warna(d)+"22";x.fillRect(kiri,0,kanan-kiri,H);x.shadowBlur=18;
+const XX=j=>X(j-o);for(const k of K)if(k.g){jalur(k.g,a,z,XX,Y,3,warnaK(k));jalur(k.g,Math.max(a,i-2),i,XX,Y,7,warnaK(k))}
+x.strokeStyle=x.shadowColor="#ffffff";x.lineWidth=2;for(let j=Math.max(a,i-1);j<=Math.min(z,i+1);j++){const w=Math.max(5,G.bw+3);x.setLineDash(j>i?[4,3]:[]);x.strokeRect(X(j-o)-w/2,Y(C[j].h)-6,w,Y(C[j].l)-Y(C[j].h)+12)}x.setLineDash([]);
+x.strokeStyle=x.shadowColor=warna(d);x.lineWidth=3;x.beginPath();x.arc(px,Y(F.m?B.rim(-F.m.d,F.m.p):C[i].c),14,0,7);if(F.m){x.beginPath();x.arc(X(F.m.p-o),Y(B.rim(-F.m.d,F.m.p)),14,0,7)}x.stroke();
+/* kaca pembesar: candle dan garis pembentuk */
+const w=Math.min(300,W*.55),h=Math.min(220,H*.55),x0=Math.max(4,W-60-w),y0=Y(C[i].c)<H/2?H-h-6:6,p=Math.max(0,i-7),q=Math.min(C.length-1,i+1),step=(w-16)/(q-p+1),ZX=j=>x0+8+(j-p+.5)*step,
+nilai=[];for(let j=p;j<=q;j++){nilai.push(C[j].h,C[j].l);for(const k of K)if(k.g)nilai.push(k.g(j))}const hi=Math.max(...nilai),lo=Math.min(...nilai),ZY=v=>y0+24+(hi-v)/(hi-lo||1)*(h-34);
+x.shadowBlur=0;x.fillStyle="#070b15f5";x.fillRect(x0,y0,w,h);x.strokeStyle=warna(d);x.lineWidth=2;x.strokeRect(x0,y0,w,h);x.fillStyle="#e6edfb";x.font="700 11px system-ui";x.textAlign="left";x.fillText("Diperbesar · hijau memenuhi, merah tidak",x0+8,y0+15);
+for(let j=p;j<=q;j++){const k=C[j],c=warna(k.c>=k.o?1:-1);x.shadowBlur=j===i?14:0;x.shadowColor=c;x.strokeStyle=x.fillStyle=c;x.lineWidth=1.5;x.beginPath();x.moveTo(ZX(j),ZY(k.h));x.lineTo(ZX(j),ZY(k.l));x.stroke();x.fillRect(ZX(j)-step*.32,ZY(Math.max(k.o,k.c)),step*.64,Math.max(2,Math.abs(ZY(k.o)-ZY(k.c))))}
+x.shadowBlur=10;for(const k of K)if(k.g)jalur(k.g,p,q,ZX,ZY,2.5,warnaK(k));
+x.shadowBlur=0;x.strokeStyle="#ffffff";x.lineWidth=1.5;x.strokeRect(ZX(i)-step/2,y0+20,step,h-24);x.restore()}
+/* label atau lingkaran di bawah pointer */
+function sasaranTanda(px,y,sentuh){const t=sentuh?10:4;let best=null,j=1e9;for(const k of KOTAK){if(px<k.x-t||px>k.x+k.w+t||y<k.y-t||y>k.y+k.h+t)continue;const r=Math.hypot(px-k.x-k.w/2,y-k.y-k.h/2);if(r<j){j=r;best=k}}
+return best&&{type:"krit",i:best.i,d:best.d,m:best.m}}
+function fokus(x,B,X,Y,o,E){if(!HL||!FOC||$("#tip").hidden)return;if(FOC.type==="krit"){kritSorot(x,B,X,Y,o,E,FOC);return}if(FOC.type==="empat"){empatSorot(x,B,X,Y,o,E,FOC.i);return}if(FOC.type==="mekar"){mekarSorot(x,B,X,Y,o,E,FOC.m);return}if(FOC.type==="ma"){maSorot(x,B,X,Y,o,E,FOC.i);return}if(FOC.type==="picu"||FOC.type==="gejala")return;const a=dukung(B);if(!a)return;const n=a.n,d=a.d,c=a.col,bw=G.bw;x.save();x.lineCap="round";
 const rim=(side,val,col,from)=>{x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=12;x.lineWidth=5;x.beginPath();let s=false;for(let i=Math.max(o,from);i<Math.min(E,C.length);i++){const px=X(i-o),py=Y(val(side,i));s?x.lineTo(px,py):x.moveTo(px,py);s=true}x.stroke()};
 if(FOC.type==="rim")rim(FOC.d,(s,i)=>B.mid[i]+s*FOC.k*B.sd[i],"#e6edfb",o);
 rim(d,(s,i)=>B.rim(s,i),a.g.it[0].ok?G2:A2,n-4);rim(-d,(s,i)=>B.rim(s,i),a.g.it[1].ok&&a.g.it[0].ok!==null?G2:A2,n-4);
@@ -808,8 +861,8 @@ function point(e){const cv=$("#c"),t=$("#tip");if(!HL||!G||!LAST||C.length<P.n+4
 FOC=out?(on("proj")&&!VX.off&&i>=G.o+G.m&&proj(B)?{type:"proj"}:null):sasaran(B,i,y,e.pointerType==="touch");
 if(!VX.off&&i>=C.length){const T=pemicu(B),Y=p=>Math.max(22,Math.min(G.h-20,16+(G.top-p)/(G.top-G.bot||1)*(G.h-32)));if([1,-1].some(d=>T[d]!==undefined&&Math.abs(y-Y(T[d]))<=14))FOC={type:"picu"}}
 if(!VX.off&&e.clientX-r.left<230&&y>=14&&y<16+22*gejala(B).now.length)FOC={type:"gejala"};
-if(!out){const P4=peta(B),z=lihat(P4[i])?i:lihat(P4[i+1])?i+1:0;if(z)FOC={type:"empat",i:z}}
-if(out&&!FOC){t.hidden=true;redraw();return}HOV=out?null:i;MY=y;t.innerHTML=FOC?(FOC.type==="empat"?empatTeks(B,FOC.i):FOC.type==="mekar"?mekarTeks(B,FOC.m):FOC.type==="ma"?maTeks(B,FOC.i):FOC.type==="picu"?picuTeks():FOC.type==="gejala"?gejalaTeks(B):fokusTeks(B,FOC.type)):explain(B,C,i);t.hidden=false;redraw();const w=t.offsetWidth,h=t.offsetHeight;
+if(!out){const P4=peta(B),z=lihat(P4[i])?i:lihat(P4[i+1])?i+1:0;if(z)FOC={type:"empat",i:z};const L=sasaranTanda(e.clientX-r.left,y,e.pointerType==="touch");if(L)FOC=L;else if(z){const v=label4(B,z);FOC={type:"krit",i:z,d:v.d||Math.sign(C[z].c-C[z].o)||1}}}
+if(out&&!FOC){t.hidden=true;redraw();return}HOV=out?null:i;MY=y;t.innerHTML=FOC?(FOC.type==="krit"?kritTeks(B,FOC.i,FOC.d):FOC.type==="empat"?(/^(BELI|JUAL)/.test((label4(B,FOC.i)||{}).t)?kritTeks(B,FOC.i,label4(B,FOC.i).d)+"<hr>":"")+empatTeks(B,FOC.i):FOC.type==="mekar"?(mekarSah(B,FOC.m)?mekarTeks(B,FOC.m):kritTeks(B,FOC.m.q,FOC.m.d)):FOC.type==="ma"?maTeks(B,FOC.i):FOC.type==="picu"?picuTeks():FOC.type==="gejala"?gejalaTeks(B):fokusTeks(B,FOC.type)):explain(B,C,i);t.hidden=false;redraw();const w=t.offsetWidth,h=t.offsetHeight;
 let left=e.clientX+(e.clientX>innerWidth/2?-w-16:16),top=e.pointerType==="touch"?e.clientY+40:e.clientY-h/2;
 /* saat menyorot, kotak diletakkan di sisi kiri agar candle terakhir dan panah tidak tertutup */
 if(FOC){left=r.left+8;top=innerWidth<700?(r.bottom+h<innerHeight?r.bottom+6:r.top-h-6):(e.clientX<left+w+12&&e.clientY<r.top+h+12?innerHeight-h-6:r.top+8)}
@@ -832,7 +885,7 @@ $("#pola").onclick=unduhPola;
 const hl=()=>{$("#hl").setAttribute("aria-pressed",HL);$("#hl").textContent="Highlight: "+(HL?"ON":"OFF")};hl();$("#hl").onclick=()=>{HL=!HL;try{localStorage.setItem("br:hl",HL?1:0)}catch(e){}hl();off();redraw()};
 /* gambar resolusi 3x dengan judul, dipakai untuk PNG dan cetak */
 function shot(){if(!LAST||C.length<P.n+40)return null;HOV=null;$("#tip").hidden=true;EXP=3;draw(...(LAST[0].mid.length===C.length?LAST:(render(),LAST)));const out=document.createElement("canvas"),W=CV.width,top=200;out.width=W;out.height=CV.height+top+70;const x=out.getContext("2d");x.fillStyle="#070b15";x.fillRect(0,0,out.width,out.height);const line=(t,y,size,col)=>{x.font="600 "+size+"px system-ui";x.fillStyle=col;x.fillText(t,24,y,W-48)};
-line("Band Radar · "+(sym==="frxXAUUSD"?"Emas":"Perak")+" · "+$("#tf").selectedOptions[0].text,54,40,"#e6edfb");line("SMA "+P.n+" · deviasi "+P.k+" / "+P.k2+" · "+new Date().toLocaleString("id-ID"),102,28,"#93a1c0");on("stat")&&line($("#v").textContent+" · "+$("#w").textContent,152,30,"#f5b942");x.drawImage(CV,0,top);line("Alat analisis dan edukasi, bukan saran keuangan. Data harga: Deriv.",out.height-26,26,"#93a1c0");EXP=0;draw(...LAST);return out}
+line("Band Radar · "+(sym==="frxXAUUSD"?"Emas":"Perak")+" · "+$("#tf").selectedOptions[0].text,54,40,"#e6edfb");line("SMA "+P.n+" · deviasi "+P.k+" / "+P.k2+" · v53 · "+new Date().toLocaleString("id-ID"),102,28,"#93a1c0");on("stat")&&line($("#v").textContent+" · "+$("#w").textContent,152,30,"#f5b942");x.drawImage(CV,0,top);line("Alat analisis dan edukasi, bukan saran keuangan. Data harga: Deriv.",out.height-26,26,"#93a1c0");EXP=0;draw(...LAST);return out}
 $("#png").onclick=()=>{const c=shot();if(!c)return alert("Data grafik belum siap.");c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="bandradar_"+sym+"_"+gr+"s_"+new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)})};
 const prep=()=>{const c=shot();if(c)$("#pimg").src=c.toDataURL()};addEventListener("beforeprint",()=>{if(!$("#pimg").src)prep()});addEventListener("afterprint",()=>$("#pimg").removeAttribute("src"));
 $("#pdf").onclick=()=>{const c=shot();if(!c)return alert("Data grafik belum siap.");const im=$("#pimg");im.onload=()=>{im.onload=null;print()};im.src=c.toDataURL()};
@@ -961,7 +1014,7 @@ if(on("ob2"))[[z.ob,"OB",3],[z.fvg,"FVG",4]].forEach(([list,t,num])=>list.slice(
 x.textAlign="center";if(on("swing2"))z.sw.filter(q=>seen(q.i)).forEach(q=>{x.fillStyle="#e6edfb";x.fillText(q.tag,X(q.i-o),Y(q.v)+(q.d>0?-6:14))});
 if(on("bo2")){z.bo.filter(q=>seen(q.i)).forEach(q=>{x.strokeStyle=x.fillStyle=col(q.d);x.lineWidth=1.5;x.setLineDash(q.type==="CHoCH"?[4,3]:[]);x.beginPath();x.moveTo(X(q.from-o),Y(q.v));x.lineTo(X(q.i-o),Y(q.v));x.stroke();x.setLineDash([]);x.fillText(q.type,X((q.from+q.i)/2-o),Y(q.v)+(q.d>0?-4:12))});
 z.sweep.filter(q=>seen(q.i)).forEach(q=>{x.fillStyle="#f5b942";x.fillText("✕ sweep",X(q.i-o),Y(q.d>0?C[q.i].l:C[q.i].h)+(q.d>0?26:-18))})}
-if(on("sig")&&!on("kuat3"))z.sig.filter(q=>seen(q.i)&&!syaratTren(B,q.i,q.d)).forEach(q=>{x.font="800 12px system-ui";x.fillStyle=col(q.d);x.fillText(q.d>0?"★BELI":"★JUAL",X(q.i-o),Y(q.d>0?C[q.i].l:C[q.i].h)+(q.d>0?40:-32))});x.restore()}
+if(on("sig")&&!on("kuat3"))z.sig.filter(q=>seen(q.i)&&!syaratTren(B,q.i,q.d)).forEach(q=>{KOTAK.push({x:X(q.i-o)-20,y:Y(q.d>0?C[q.i].l:C[q.i].h)+(q.d>0?28:-44),w:40,h:16,i:q.i,d:q.d});x.font="800 12px system-ui";x.fillStyle=col(q.d);x.fillText(q.d>0?"★BELI":"★JUAL",X(q.i-o),Y(q.d>0?C[q.i].l:C[q.i].h)+(q.d>0?40:-32))});x.restore()}
 /* komentar zona: premium/discount (konvensi SMC) digabung aturan Bollinger: sentuhan rim sendiri bukan sinyal, harga bisa berjalan di rim */
 function zoneTip(price,B){const z=smc(C,B);if(!on("zone2")||z.hi===null||price>z.hi||price<z.lo)return null;const n=C.length-2;if(!B.atr[n])return null;
 const r=z.hi-z.lo||1,pos=(price-z.lo)/r,zone=pos>.55?1:pos<.45?-1:0,nama=zone>0?"PREMIUM":zone<0?"DISCOUNT":"EQUILIBRIUM",col=zone>0?"#ff5d73":zone<0?"#2dd4a7":"#f5b942",
