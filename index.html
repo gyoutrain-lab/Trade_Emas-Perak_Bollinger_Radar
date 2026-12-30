@@ -70,7 +70,7 @@ body .box,body:not([data-l=x]) .card{background:linear-gradient(180deg,#0e1528,#
 #dv{border-left:4px solid #d9b45b}#dv b{font-size:20px;display:block}#dv span{display:block;font-weight:500;color:#c3cde4;font-size:12px}#strip small{text-transform:uppercase;letter-spacing:.08em;font-size:10px}#strip .chip b{display:block;font-size:13px}
 @media(max-width:899px){#strip{grid-template-columns:1fr 1fr}#dv{grid-column:1/-1}}}
 @media print{#strip,#near,#dock,#smcp{display:none!important}}
-</style><style>[data-v="lbWait"],[data-v="lbFlop"]{display:none!important}</style></head><body><div id="start" role="dialog" aria-label="Band Radar"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14204a"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M9 31C21 31 26 12 55 10" stroke="#4fc3f7"/><path d="M9 54C26 54 34 37 55 31" stroke="#a99bff"/></g><path d="M20 31v17M32 23v17M44 14v17" stroke="#f5b942" stroke-width="7" stroke-linecap="round"/></svg><h1>Band Radar</h1><p>Emas &amp; Perak · Bollinger Band</p><button type="button" id="go">Mulai</button><p id="boot" role="status">Menyiapkan data pasar…</p><p class="dis">Alat analisis dan edukasi, bukan saran keuangan.</p></div><main><div class="row"><span id="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14204a"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M9 31C21 31 26 12 55 10" stroke="#4fc3f7"/><path d="M9 54C26 54 34 37 55 31" stroke="#a99bff"/></g><path d="M20 31v17M32 23v17M44 14v17" stroke="#f5b942" stroke-width="7" stroke-linecap="round"/></svg><b>Band Radar</b><i id="net" title="Status data"></i></span><button data-s="frxXAUUSD">Emas</button><button data-s="frxXAGUSD">Perak</button>
+#tip:has(.rinci){max-width:min(480px,94vw);font-size:11.5px;line-height:1.35}#tip .rinci small{font-size:10.5px}</style><style>[data-v="lbWait"],[data-v="lbFlop"]{display:none!important}</style></head><body><div id="start" role="dialog" aria-label="Band Radar"><svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14204a"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M9 31C21 31 26 12 55 10" stroke="#4fc3f7"/><path d="M9 54C26 54 34 37 55 31" stroke="#a99bff"/></g><path d="M20 31v17M32 23v17M44 14v17" stroke="#f5b942" stroke-width="7" stroke-linecap="round"/></svg><h1>Band Radar</h1><p>Emas &amp; Perak · Bollinger Band</p><button type="button" id="go">Mulai</button><p id="boot" role="status">Menyiapkan data pasar…</p><p class="dis">Alat analisis dan edukasi, bukan saran keuangan.</p></div><main><div class="row"><span id="brand"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14204a"/><g fill="none" stroke-width="4" stroke-linecap="round"><path d="M9 31C21 31 26 12 55 10" stroke="#4fc3f7"/><path d="M9 54C26 54 34 37 55 31" stroke="#a99bff"/></g><path d="M20 31v17M32 23v17M44 14v17" stroke="#f5b942" stroke-width="7" stroke-linecap="round"/></svg><b>Band Radar</b><i id="net" title="Status data"></i></span><button data-s="frxXAUUSD">Emas</button><button data-s="frxXAGUSD">Perak</button>
 </div>
 <button type="button" id="ajarBuka" style="position:fixed;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:14;padding:12px 18px;border-radius:30px;border:0;background:#2dd4a7;color:#111;font-weight:800;font-size:15px">&#9757; Ajari dari chart</button>
 <div id="ajarPanel" hidden style="position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:13;background:#0f1830;color:#e6edfb;border:2px solid #2dd4a7;border-radius:12px;padding:10px"><div id="ajarInfo" style="margin-bottom:8px"></div><button type="button" id="ajarUrung">Urungkan</button> <button type="button" id="ajarSelesai">Selesai</button> <button type="button" id="ajarBersih">Hapus semua tanda manual</button></div>
@@ -228,7 +228,7 @@ else if(L){d=L.d;goal=L.tp;head=(proven?"SINYAL ":"PANTAU ")+(d>0?"BELI":"JUAL")
 if(L.state==="baru"&&!on("kuat3")){catat(L,E.verdict);if(proven&&on("stat")&&seen!==C[n].t){seen=C[n].t;navigator.vibrate&&navigator.vibrate(200)}}}
 else sub="Harga "+f(px)+(done?" · posisi terakhir sudah selesai":" · belum ada pemicu pada candle yang sudah close")+(proven?".":" · edge profil ini belum terbukti.");
 if(on("kuat3")){peta(B);const T=CACHED||stale?null:TIGA;d=0;goal=px;head=T?(T.d>0?"BELI ":"JUAL ")+NAMA3[T.lv]:"TUNGGU";col=T?(T.d>0?"#2dd4a7":"#ff5d73"):"#f5b942";
-sub=CACHED?"Menunggu data langsung…":stale?"Pasar tutup atau data tertunda. Tidak ada sinyal.":T?"Muncul "+jam(C[T.i].t)+" pada "+f(C[T.i].c)+(T.i<n?" (jangan dikejar)":"")+" · harga "+f(px):"Harga "+f(px)+" · kriteria 3 tingkat belum terpenuhi."}
+sub=CACHED?"Menunggu data langsung…":stale?"Pasar tutup atau data tertunda. Tidak ada sinyal.":T?"Muncul "+jam(C[T.i].t)+" pada "+f(C[T.i].c)+(T.i<n?" (jangan dikejar)":"")+" · harga "+f(px):"Harga "+f(px)+" · kriteria STRONG belum terpenuhi."}
 const v=$("#v");v.textContent=head;v.style.color=col;$("#w").textContent=sub;
 const S=E.ok?E.stat:null;
 $("#chk").innerHTML="<b>Aturan profil ini sekarang</b><br>"+(E.ok&&E.now?E.now.name+"<small>Terbaik dari "+E.tested+" kombinasi pada seluruh data dimuat. Angka pada data pilihan selalu terlihat lebih bagus dari kenyataan; nilailah dari riwayat uji maju.</small>":"Tidak ada kombinasi yang positif.");
@@ -534,7 +534,7 @@ let TIGA=null;
 let MIRIP={},URUT=[];try{MIRIP=JSON.parse(localStorage.getItem("br:mirip2"))||{}}catch(e){}
 /* aturan bawaan dari band-radar-aturan.json; simpanan di perangkat menimpa bila kuncinya sama */
 let TANPA=null;try{TANPA=localStorage.getItem("br:tanpaBawaan")}catch(e){}
-if(!TANPA)MIRIP=Object.assign({"-111111112110011":-1,"-100011111110011":-1,"112011112111111":1,"-101011110110011":-1,"111111101100111":1,"-111011111100011":-1,"111011112110011":1,"-110011112110011":-1,"-112011112121221":-1,"-112011112111111":-1,"-111111112111011":-1,"-112111112111111":-1},MIRIP);
+if(!TANPA)MIRIP=Object.assign({"-111111112110011":-1,"-100011111110011":-1,"112011112111111":1,"-101011110110011":-1,"111111101100111":1,"-111011111100011":-1,"111011112110011":1,"-110011112110011":-1,"-112011112121221":-1,"-112011112111111":-1,"-111111112111011":-1,"-112111112111111":-1,"-112111111122211":-1,"-110011111111221":-1,"101111100121111":1,"111111110112111":1,"-111111110120111":-1,"111111111111001":1,"-111111112112221":-1,"100100002021110":-1,"101111111111221":1,"-111011112112111":-1,"112111112112111":1,"-111111110121111":-1,"101111111122221":1,"-111011112121221":-1,"112111112122111":1,"112111110111221":1,"-112111112122111":-1,"-102111110111111":-1,"102111112112111":1,"102111112111111":1,"111011110112121":1,"112111112111211":1,"-102111111122111":-1,"110011110112111":1,"102111111122221":1,"112111112121111":1},MIRIP);
 function simpanMirip(){try{localStorage.setItem("br:mirip2",JSON.stringify(MIRIP))}catch(e){}LKEY=null;render()}
 function ciriSama(B,i,d){if(i<30||!d)return"";const a=B.atr[i]||1,K=KUAT,k=C[i],q=C[i-1],body=z=>Math.abs(z.c-z.o),
 rata=C.slice(i-11,i-1).reduce((s,z)=>s+body(z),0)/10||a,u=body(k)/rata,g=d*(B.ema[i]-B.sma[i])/a,w=rimBuka(B,i,d),
@@ -587,30 +587,56 @@ if(flop(B,i))s.push("warna bolak-balik tanpa gerak bersih");if(datarPatah(B,i))s
 s.push(...tidakFirm(B,i,d,nf));
 if(s.length)return{t:"FLOPPY",d:0,why:s.join(", ")};
 const b=g.filter(z=>BENTUK[z]).map(z=>BENTUK[z]);if(d*(C[i].c-C[i].o)<=0)b.push("warna candle berlawanan");return b.length?{t:"WAIT",d:d,why:b.join(", ")}:null}
+/* ==== STRONG menurut kriteria pemilik (JUAL = cermin). Angka ambang ada di S1. ==== */
+const S1={diam:.03,tempel:.25,ekor:.35,gapMin:.05,gapMax:.8,gapLebar:.25,tajam:.3,besar:1.2};
+function strongUser(B,i,d){if(i<30||!d||i>=C.length)return{ok:false,gerigi:false,list:[]};
+const a=B.atr[i]||1,k=C[i],G=GARIS(B),body=z=>Math.abs(z.c-z.o),rata=C.slice(i-11,i-1).reduce((s,z)=>s+body(z),0)/10||a,
+maju=g=>[i-2,i-1,i].every(j=>d*(g(j)-g(j-1))/a>0),
+balik=g=>{let p=0,r=0;for(let j=i-5;j<=i;j++){const v=(g(j)-g(j-1))/a,t=Math.abs(v)<S1.diam?0:Math.sign(v);if(p&&t&&t!==p)r++;if(t)p=t}return r},
+gigi=G.slice(0,6).filter(q=>balik(q[1])>=2).map(q=>q[0]),
+luar=G[d>0?0:1][1],dalam=G[d>0?2:3][1],lawan=G[d>0?1:0][1],sma=G[4][1],ema=G[5][1],
+w=rimBuka(B,i,d),sdRata=B.sd.slice(i-20,i).reduce((s,z)=>s+z,0)/20,datarLebar=Math.abs(w)<S1.diam&&B.sd[i]>=sdRata,
+patah=w<=0&&!datarLebar&&[i-1,i-2].some(j=>rimBuka(B,j,d)>=S1.tajam),tajam=w>=S1.tajam,
+besar=Math.max(body(k),body(C[i-1]))>=S1.besar*rata,naik=[i-1,i].every(j=>d*(C[j].c-C[j-1].c)>0),
+gap=Math.abs(B.ema[i]-B.sma[i])/a,ekor=d>0?k.h-Math.max(k.o,k.c):Math.min(k.o,k.c)-k.l;
+const list=[
+{n:"Rim band besar dan kecil searah 3 candle",ok:maju(luar)&&maju(dalam),g:luar},
+{n:"Tidak curly, bergerigi atau berombak"+(gigi.length?": "+gigi.join(", "):""),ok:!gigi.length,g:dalam},
+{n:"Candle searah dan menempel rim",ok:d*(k.c-k.o)>0&&d*(k.c-luar(i))>=-S1.tempel*B.sd[i]},
+{n:"Ekor arah balik kecil (maks "+S1.ekor*100+"% candle)",ok:ekor<=S1.ekor*(k.h-k.l)},
+{n:"SMA searah 3 candle",ok:maju(sma),g:sma},
+{n:"EMA searah 3 candle",ok:maju(ema),g:ema},
+{n:"Jarak SMA-EMA wajar ("+gap.toFixed(2)+" ATR)",ok:gap>=S1.gapMin&&gap<=S1.gapMax&&gap-Math.abs(B.ema[i-2]-B.sma[i-2])/a<=S1.gapLebar},
+{n:"Rim lawan membuka atau mendatar lebar",ok:w>0||datarLebar,g:lawan},
+{n:patah?"Sudut tajam terpatah":tajam?"Sudut tajam diikuti candle besar/panjang":"Sudut tumpul diikuti close yang makin "+(d>0?"tinggi":"rendah"),ok:!patah&&(tajam?besar:naik)}];
+return{ok:list.every(z=>z.ok),gerigi:gigi.length>0,list:list}}
 function peta(B){const z=C[C.length-1],key=sym+gr+C.length+":"+z.t+":"+z.c+":"+P.n+":"+P.k+":"+P.k2+P.ctr+B.n+JSON.stringify(A)+JSON.stringify(MANUAL)+on("kuat3")+JSON.stringify(MIRIP);if(key===LKEY)return LMAP;LKEY=key;LMAP={};
 TIGA=null;let arah=0,tahanAkhir=-9;for(let i=30;!on("kuat3")&&i<C.length-1;i++){if(arah&&arah*(C[i].c-B.ema[i])<0)arah=0;
 const d=Math.sign(C[i].c-C[i].o),v=tabel(B,i,d);if(!v||(A[d].dua&&d*(C[i-1].c-C[i-1].o)<=0))continue;
 if(v.ok){if(d!==arah)LMAP[i]={t:v.t,d:d,tabel:true};arah=d}else if(d!==arah&&i-tahanAkhir>3){LMAP[i]={t:v.t,d:v.t==="FLOPPY"?0:d,why:v.why};tahanAkhir=i}}
-if(on("kuat3")){let arah3=0,lv=0;for(let i=30;i<C.length-1;i++){if(arah3&&arah3*(C[i].c-B.ema[i])<0){arah3=0;lv=0}
-const d=Math.sign(C[i].c-C[i].o),n=tingkat3(B,i,d,d===arah3?lv:0);if(!n)continue;
-if(d!==arah3||n!==lv)LMAP[i]={t:(d>0?"BELI ":"JUAL ")+NAMA3[n],d:d,tabel:true,lv:n,sudut:rimBuka(B,i,d)>=KUAT.tajam?"tajam":"tumpul"};arah3=d;lv=n;TIGA={d:d,lv:n,i:i}}
+if(on("kuat3")){let arah3=0,flopAkhir=-9;for(let i=30;i<C.length-1;i++){if(arah3&&arah3*(C[i].c-B.ema[i])<0)arah3=0;
+const d=Math.sign(C[i].c-C[i].o),u=strongUser(B,i,d);
+if(u.gerigi){if(d*(C[i].c-B.rim(d,i))>=-S1.tempel*B.sd[i]&&i-flopAkhir>3){LMAP[i]={t:"FLOPPY",d:0,why:"gigi gergaji atau berombak"};flopAkhir=i}if(TIGA&&TIGA.d===d)TIGA=null;continue}
+if(!u.ok)continue;
+if(d!==arah3)LMAP[i]={t:(d>0?"BELI ":"JUAL ")+NAMA3[1],d:d,tabel:true,lv:1};arah3=d;TIGA={d:d,lv:1,i:i}}
 if(TIGA&&(!arah3||(arah3*(C[C.length-2].c-B.ema[C.length-2])<0)))TIGA=null;
 for(let i=30;i<C.length-1;i++){const d=Math.sign(C[i].c-C[i].o),m=MIRIP[ciriSama(B,i,d)];if(m===undefined)continue;
 if(!m){delete LMAP[i];if(TIGA&&TIGA.i===i)TIGA=null}else if(!LMAP[i]||LMAP[i].d!==m){LMAP[i]={t:(m>0?"BELI":"JUAL")+" \u270E",d:m,tabel:true,ajar:true};if(i===C.length-2)TIGA={d:m,lv:0,i:i}}}}
 for(let i=30;i<C.length-1;i++){const m=MANUAL[kunciM(i)];if(m===0)delete LMAP[i];else if(m)LMAP[i]={t:(m>0?"BELI":"JUAL")+" \u270E",d:m,tabel:true}}
 /* sinyal dari aturan ajar hanya muncul bila syarat Strong terpenuhi bersamaan */
-for(const k in LMAP){const i=+k;if(LMAP[k].ajar&&!dasar3(B,i,LMAP[k].d)){delete LMAP[k];if(TIGA&&TIGA.i===i)TIGA=null}}
-for(const k in LMAP){const i=+k,L=LMAP[k];if(!/^(BELI|JUAL)/.test(L.t))continue;const g=syaratTren(B,i,L.d);if(g){LMAP[k]=g;if(TIGA&&TIGA.i===i)TIGA=null}}
-if(TIGA){const g=syaratTren(B,C.length-2,TIGA.d);if(g&&g.t==="FLOPPY")TIGA=null}
+for(const k in LMAP){const i=+k;if(LMAP[k].ajar&&!strongUser(B,i,LMAP[k].d).ok){delete LMAP[k];if(TIGA&&TIGA.i===i)TIGA=null}}
+for(const k in LMAP){if(on("kuat3"))break;const i=+k,L=LMAP[k];if(!/^(BELI|JUAL)/.test(L.t))continue;const g=syaratTren(B,i,L.d);if(g){LMAP[k]=g;if(TIGA&&TIGA.i===i)TIGA=null}}
+if(TIGA&&!on("kuat3")){const g=syaratTren(B,C.length-2,TIGA.d);if(g&&g.t==="FLOPPY")TIGA=null}
 return LMAP}
 const label4=(B,i)=>peta(B)[i]||null;
-const lihat=v=>!!v&&/^(BELI|JUAL)/.test(v.t)&&on(v.t.startsWith("WAIT")?"lbWait":v.t==="FLOPPY"?"lbFlop":v.d>0?"lbBuy":"lbSell");
+const lihat=v=>!!v&&/^(BELI|JUAL|FLOPPY)/.test(v.t)&&on(v.t.startsWith("WAIT")?"lbWait":v.t==="FLOPPY"?"lbFlop":v.d>0?"lbBuy":"lbSell");
 function empatGambar(x,B,X,Y,o,E){x.save();const pakai=[];x.font="700 11px system-ui";x.textAlign="center";
 for(let i=Math.max(16,o+1);i<Math.min(E,C.length-1);i++){const v=label4(B,i);if(!lihat(v))continue;
 const col=v.d&&!v.t.startsWith("WAIT")?warna(v.d):v.t.startsWith("WAIT")?"#f5b942":"#93a1c0",t=v.t+(v.d&&!/WAIT \d/.test(v.t)?(v.d>0?" ▲":" ▼"):""),
 top=Math.min(Y(C[i].h),Y(C[i-1].h))-4,bot=Math.max(Y(C[i].l),Y(C[i-1].l))+4,px=X(i-o),w=x.measureText(t).width+8,y=v.d<0?top-22:bot+6;
 if(v.d){x.strokeStyle=col;x.lineWidth=v.t.startsWith("WAIT")?1:2;x.strokeRect(X(i-1-o)-G.bw/2,top,2*G.bw,bot-top)}
-let ly=y;while(pakai.some(q=>Math.abs(q.x-px)<(q.w+w)/2+2&&Math.abs(q.y-ly)<18))ly+=v.d<0?-18:18;pakai.push({x:px,y:ly,w:w});KOTAK.push({x:px-w/2,y:ly,w:w,h:16,i:i,d:v.d||Math.sign(C[i].c-C[i].o)||1});x.fillStyle=col;x.fillRect(px-w/2,ly,w,16);x.fillStyle="#070b15";x.fillText(t,px,ly+12)}x.restore()}
+let ly=y;while(pakai.some(q=>Math.abs(q.x-px)<(q.w+w)/2+2&&Math.abs(q.y-ly)<18))ly+=v.d<0?-18:18;pakai.push({x:px,y:ly,w:w});KOTAK.push({x:px-w/2,y:ly,w:w,h:16,i:i,d:v.d||Math.sign(C[i].c-C[i].o)||1});x.fillStyle=col;x.fillRect(px-w/2,ly,w,16);x.fillStyle="#070b15";x.fillText(t,px,ly+12)}
+for(let i=Math.max(30,o);i<Math.min(E,C.length-1);i++){const m=MIRIP[ciriSama(B,i,Math.sign(C[i].c-C[i].o))];if(!m||!on(m>0?"lbBuy":"lbSell"))continue;const px=X(i-o),py=m>0?Y(C[i].l)+30:Y(C[i].h)-30;x.strokeStyle=warna(m);x.lineWidth=2.5;x.beginPath();x.arc(px,py,9,0,7);x.stroke();KOTAK.push({x:px-10,y:py-10,w:20,h:20,i:i,d:m,json:true})}x.restore()}
 /* gaya sorotan SMA/EMA versi 13, dipotong tepat pada candle pembentuk sinyal: dari..i */
 function empatSorot(x,B,X,Y,o,E,i){const v=label4(B,i);if(!v||i<o+1||i>=E)return;const c=v.t.startsWith("WAIT")?"#f5b942":v.d?warna(v.d):"#93a1c0",
 dari=Math.max(o,v.dari===undefined?i-1:Math.min(v.dari,i-1)),ke=Math.min(E-1,C.length-1,i+1),kiri=X(dari-o)-G.bw/2,kanan=X(ke-o)+G.bw/2,a=Math.max(0,dari-1),z=Math.min(C.length-1,ke+1);
@@ -827,17 +853,43 @@ return[
 {n:"Rim firm, tidak berombak atau patah ("+(nf?"sejak membuka, "+nf:"10")+" candle)"+(tidakFirm(B,i,d,nf).length?": "+tidakFirm(B,i,d,nf).join(", "):""),ok:!tidakFirm(B,i,d,nf).length},
 {n:"Tidak sideways",ok:!["datar","patah","keriting"].some(z=>x.includes(z))&&!datarPatah(B,i)&&!keriting(B,i)&&!flop(B,i)},
 {n:"Syarat Strong lengkap",ok:dasar3(B,i,d)}]}
+function rinciTeks(B,i,d,rekaman){const u=strongUser(B,i,d);if(!u.list.length)return"<br>Data candle belum cukup untuk dihitung.";
+const a=B.atr[i]||1,k=C[i],G=GARIS(B),n2=v=>(v>0?"+":"")+v.toFixed(2),
+langkah=g=>[i-2,i-1,i].map(j=>n2((g(j)-g(j-1))/a)).join(" / "),
+balik=g=>{let p=0,r=0;for(let j=i-5;j<=i;j++){const v=(g(j)-g(j-1))/a,t=Math.abs(v)<S1.diam?0:Math.sign(v);if(p&&t&&t!==p)r++;if(t)p=t}return r},
+luar=G[d>0?0:1][1],dalam=G[d>0?2:3][1],rata=C.slice(i-11,i-1).reduce((s,z)=>s+Math.abs(z.c-z.o),0)/10||a,
+ekor=d>0?k.h-Math.max(k.o,k.c):Math.min(k.o,k.c)-k.l,w=rimBuka(B,i,d),
+sdR=B.sd[i]/((B.sd.slice(i-20,i).reduce((s,z)=>s+z,0)/20)||1),arah=d>0?"naik (+)":"turun (−)";
+const data=[
+["luar "+langkah(luar)+" · dalam "+langkah(dalam)+" ATR","ketiganya "+arah,"Band ikut bergerak bersama harga."],
+["ganti arah terbanyak "+Math.max(...G.slice(0,6).map(q=>balik(q[1])))+"x dalam 6 candle","≥2x = gerigi","Garis yang bolak-balik menandakan arah tidak jelas."],
+["badan "+n2((k.c-k.o)/a)+" ATR · close "+n2(d*(k.c-luar(i))/(B.sd[i]||1))+" SD dari rim luar","≥ −"+S1.tempel+" SD","Menempel rim = dorongan kuat ke arah itu."],
+["ekor "+Math.round(100*ekor/(k.h-k.l||1e-9))+"% dari candle","maks "+S1.ekor*100+"%","Ekor panjang di ujung ini berarti harga ditolak."],
+["3 langkah "+langkah(G[4][1])+" ATR",arah,"SMA: rata-rata harga, menunjukkan arah dasar."],
+["3 langkah "+langkah(G[5][1])+" ATR",arah,"EMA: lebih cepat menangkap perubahan."],
+["jarak "+(Math.abs(B.ema[i]-B.sma[i])/a).toFixed(2)+" ATR",S1.gapMin+"–"+S1.gapMax+", tambah ≤"+S1.gapLebar,"Terlalu rapat = ragu; terlalu lebar = sudah jauh."],
+["buka "+n2(w)+" ATR · lebar band "+sdR.toFixed(2)+"x rata-rata","> 0, atau datar dengan lebar ≥1x","Rim lawan membuka = volatilitas bertambah."],
+["badan "+(Math.abs(k.c-k.o)/rata).toFixed(2)+"x rata-rata · close "+[i-2,i-1,i].map(j=>f(C[j].c)).join(" → "),"tajam (≥"+S1.tajam+"): badan ≥"+S1.besar+"x; tumpul: close makin "+(d>0?"tinggi":"rendah"),"Sudut band harus didukung gerak candle."]];
+const lolos=u.list.filter(z=>z.ok).length;
+/* historis: 8 candle sesudah sinyal sejenis, spread diperhitungkan */
+const H=8,maju=(j,s)=>s*(C[j+H].c-C[j].c)>SP[sym],M=peta(B);let n=0,m=0,N=0,U=0;
+for(let j=30;j+H<=C.length-2;j++){N++;if(maju(j,d))U++;
+const cocok=rekaman?MIRIP[ciriSama(B,j,Math.sign(C[j].c-C[j].o))]===d:M[j]&&M[j].lv===1&&M[j].d===d;if(cocok){n++;if(maju(j,d))m++}}
+const hist=n?"Dari "+n+(rekaman?" candle berpola rekaman ":" sinyal STRONG ")+wd(d)+", "+m+" ("+Math.round(100*m/n)+"%) searah setelah "+H+" candle. Pembanding semua candle: "+Math.round(100*U/N)+"%."+(n<30?" <b>Sampel di bawah 30, belum bisa disimpulkan.</b>":""):"Belum ada kejadian sejenis yang sudah berumur "+H+" candle di data ini.";
+return"<br><b>"+lolos+" dari "+u.list.length+" syarat STRONG terpenuhi</b>"+u.list.map((z,q)=>"<br><span style='color:"+(z.ok?"#2dd4a7":"#ff5d73")+"'>"+(z.ok?"✓ ":"✗ ")+(q+1)+". "+z.n+"</span><small>"+data[q][0]+" (batas: "+data[q][1]+"). "+data[q][2]+"</small>").join("")+"<hr><b>Bukti historis di data termuat</b><br>"+hist+"<small>Ini ukuran indikator dan hitungan masa lalu, bukan kepastian arah. ATR = rata-rata gerak candle, SD = simpangan baku band.</small>"}
+function jsonTeks(B,i,d){return"<div class='rinci'><b style='color:"+warna(d)+"'>Mengapa "+wd(d)+" (lingkaran rekaman)</b> · "+jam(C[i].t)+"<br>Close "+f(C[i].c)+". Alasannya: kondisi candle ini sama persis dengan rekaman manual Anda (kode "+ciriSama(B,i,Math.sign(C[i].c-C[i].o))+"). Syarat di bawah hanya pembanding."+rinciTeks(B,i,d,true)+"</div>"}
 function kritTeks(B,i,d,nf){const v=label4(B,i),ya=v&&v.d===d&&/^(BELI|JUAL)/.test(v.t);
+if(!nf&&on("kuat3")){const u=strongUser(B,i,d);return"<div class='rinci'><b style='color:"+(ya?warna(d):"#e6edfb")+"'>"+(ya?"Mengapa "+v.t:u.gerigi?"FLOPPY: jangan beli atau jual":u.ok?"Memenuhi STRONG "+wd(d)+" (lanjutan)":"Bukan sinyal · dicek untuk "+wd(d))+"</b> · "+jam(C[i].t)+"<br>Close "+f(C[i].c)+rinciTeks(B,i,d,false)+"</div>"}
 const g=!ya&&syaratTren(B,i,d,nf);if(nf&&!g)return"<b style='color:"+warna(d)+"'>Lingkaran sah: arah "+wd(d)+"</b> · "+jam(C[i].t)+"<br>Dikonfirmasi setelah band membuka"+kriteria(B,i,d,nf).filter(k=>k.n!=="Syarat Strong lengkap"&&k.n.indexOf("Rim seberang")!==0).map(k=>"<br><span style='color:"+(k.ok?"#2dd4a7":"#ff5d73")+"'>"+(k.ok?"✓ ":"✗ ")+k.n+"</span>").join("");return"<b style='color:"+(ya?warna(d):"#e6edfb")+"'>"+(ya?"Kriteria ":"Bukan sinyal · dicek untuk ")+wd(d)+"</b> · "+jam(C[i].t)+"<br>Status: <b>"+(ya?v.t:"bukan sinyal"+(g?" ("+g.t+": "+g.why+")":v&&v.why?" ("+v.t+": "+v.why+")":""))+"</b>"+kriteria(B,i,d,nf).map(k=>"<br><span style='color:"+(k.ok?"#2dd4a7":"#ff5d73")+"'>"+(k.ok?"✓ ":"✗ ")+k.n+"</span>").join("")}
-function kritSorot(x,B,X,Y,o,E,F){const i=F.i,d=F.d;if(i<o||i>=E)return;const K=kriteria(B,i,d,F.n),W=x.canvas.clientWidth,H=x.canvas.clientHeight,
+function kritSorot(x,B,X,Y,o,E,F){const i=F.i,d=F.d;if(i<o||i>=E)return;const K=F.json?strongUser(B,i,d).list.map(k=>Object.assign({},k,{ok:true})):!F.n&&on("kuat3")?strongUser(B,i,d).list:kriteria(B,i,d,F.n),W=x.canvas.clientWidth,H=x.canvas.clientHeight,
 jalur=(g,a,z,X,Y,w,col)=>{x.strokeStyle=x.shadowColor=col;x.lineWidth=w;x.beginPath();for(let j=a;j<=z;j++)j>a?x.lineTo(X(j),Y(g(j))):x.moveTo(X(j),Y(g(j)));x.stroke()},
-warnaK=k=>k.ok?"#2dd4a7":"#ff5d73",px=X(i-o),sisi=Math.max(12,Math.ceil(70/G.bw)),a=Math.max(o,i-sisi),z=Math.min(E-1,C.length-1,i+Math.max(2,Math.ceil(20/G.bw)));
+warnaK=k=>k.ok?"#2dd4a7":"#ff5d73",px=X(i-o),sisi=Math.max(12,Math.ceil(70/G.bw)),a=Math.max(o,i-1),z=Math.min(E-1,C.length-1,i+1);
 x.save();x.lineCap=x.lineJoin="round";x.shadowBlur=0;
 /* redupkan chart di luar bagian yang berpengaruh */
 const kiri=X(a-o)-G.bw/2,kanan=X(z-o)+G.bw/2;x.fillStyle="#04060dbb";x.fillRect(0,0,Math.max(0,kiri),H);x.fillRect(kanan,0,Math.max(0,W-56-kanan),H);
 x.fillStyle=warna(d)+"22";x.fillRect(kiri,0,kanan-kiri,H);x.shadowBlur=18;
 const XX=j=>X(j-o);for(const k of K)if(k.g){jalur(k.g,a,z,XX,Y,3,warnaK(k));jalur(k.g,Math.max(a,i-2),i,XX,Y,7,warnaK(k))}
-x.strokeStyle=x.shadowColor="#ffffff";x.lineWidth=2;for(let j=Math.max(a,i-1);j<=Math.min(z,i+1);j++){const w=Math.max(5,G.bw+3);x.setLineDash(j>i?[4,3]:[]);x.strokeRect(X(j-o)-w/2,Y(C[j].h)-6,w,Y(C[j].l)-Y(C[j].h)+12)}x.setLineDash([]);
+x.strokeStyle=x.shadowColor="#ffffff";x.lineWidth=2;for(let j=Math.max(a,i-1);j<=Math.min(z,i+1);j++){const w=Math.max(5,G.bw+3);const c=warna(C[j].c>=C[j].o?1:-1),q=Math.max(3,G.bw*.7);x.fillStyle=x.shadowColor=c;x.fillRect(X(j-o)-1,Y(C[j].h),2,Y(C[j].l)-Y(C[j].h));x.fillRect(X(j-o)-q/2,Y(Math.max(C[j].o,C[j].c)),q,Math.max(2,Math.abs(Y(C[j].o)-Y(C[j].c))));x.shadowColor="#fff";x.strokeRect(X(j-o)-w/2,Y(C[j].h)-6,w,Y(C[j].l)-Y(C[j].h)+12)}x.setLineDash([]);
 x.strokeStyle=x.shadowColor=warna(d);x.lineWidth=3;x.beginPath();x.arc(px,Y(F.m?B.rim(-F.m.d,i):C[i].c),14,0,7);x.stroke();
 /* kaca pembesar: candle dan garis pembentuk */
 const w=Math.min(300,W*.55),h=Math.min(220,H*.55),x0=Math.max(4,W-60-w),y0=Y(C[i].c)<H/2?H-h-6:6,p=Math.max(0,i-7),q=Math.min(C.length-1,i+1),step=(w-16)/(q-p+1),ZX=j=>x0+8+(j-p+.5)*step,
@@ -848,7 +900,7 @@ x.shadowBlur=10;for(const k of K)if(k.g)jalur(k.g,p,q,ZX,ZY,2.5,warnaK(k));
 x.shadowBlur=0;x.strokeStyle="#ffffff";x.lineWidth=1.5;x.strokeRect(ZX(i)-step/2,y0+20,step,h-24);x.restore()}
 /* label atau lingkaran di bawah pointer */
 function sasaranTanda(px,y,sentuh){const t=sentuh?10:4;let best=null,j=1e9;for(const k of KOTAK){if(px<k.x-t||px>k.x+k.w+t||y<k.y-t||y>k.y+k.h+t)continue;const r=Math.hypot(px-k.x-k.w/2,y-k.y-k.h/2);if(r<j){j=r;best=k}}
-return best&&{type:"krit",i:best.i,d:best.d,m:best.m,n:best.n}}
+return best&&{type:"krit",i:best.i,d:best.d,m:best.m,n:best.n,json:best.json}}
 function fokus(x,B,X,Y,o,E){if(!HL||!FOC||$("#tip").hidden)return;if(FOC.type==="krit"){kritSorot(x,B,X,Y,o,E,FOC);return}if(FOC.type==="empat"){empatSorot(x,B,X,Y,o,E,FOC.i);return}if(FOC.type==="mekar"){mekarSorot(x,B,X,Y,o,E,FOC.m);return}if(FOC.type==="ma"){maSorot(x,B,X,Y,o,E,FOC.i);return}if(FOC.type==="picu"||FOC.type==="gejala")return;const a=dukung(B);if(!a)return;const n=a.n,d=a.d,c=a.col,bw=G.bw;x.save();x.lineCap="round";
 const rim=(side,val,col,from)=>{x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=12;x.lineWidth=5;x.beginPath();let s=false;for(let i=Math.max(o,from);i<Math.min(E,C.length);i++){const px=X(i-o),py=Y(val(side,i));s?x.lineTo(px,py):x.moveTo(px,py);s=true}x.stroke()};
 if(FOC.type==="rim")rim(FOC.d,(s,i)=>B.mid[i]+s*FOC.k*B.sd[i],"#e6edfb",o);
@@ -863,7 +915,7 @@ FOC=out?(on("proj")&&!VX.off&&i>=G.o+G.m&&proj(B)?{type:"proj"}:null):sasaran(B,
 if(!VX.off&&i>=C.length){const T=pemicu(B),Y=p=>Math.max(22,Math.min(G.h-20,16+(G.top-p)/(G.top-G.bot||1)*(G.h-32)));if([1,-1].some(d=>T[d]!==undefined&&Math.abs(y-Y(T[d]))<=14))FOC={type:"picu"}}
 if(!VX.off&&e.clientX-r.left<230&&y>=14&&y<16+22*gejala(B).now.length)FOC={type:"gejala"};
 if(!out){const P4=peta(B),z=lihat(P4[i])?i:lihat(P4[i+1])?i+1:0;if(z)FOC={type:"empat",i:z};const L=sasaranTanda(e.clientX-r.left,y,e.pointerType==="touch");if(L)FOC=L;else if(z){const v=label4(B,z);FOC={type:"krit",i:z,d:v.d||Math.sign(C[z].c-C[z].o)||1}}}
-if(out&&!FOC){t.hidden=true;redraw();return}HOV=out?null:i;MY=y;t.innerHTML=FOC?(FOC.type==="krit"?kritTeks(B,FOC.i,FOC.d,FOC.n):FOC.type==="empat"?(/^(BELI|JUAL)/.test((label4(B,FOC.i)||{}).t)?kritTeks(B,FOC.i,label4(B,FOC.i).d)+"<hr>":"")+empatTeks(B,FOC.i):FOC.type==="mekar"?(j=>kritTeks(B,j||FOC.m.q,FOC.m.d,j?j-FOC.m.p:0))(mekarSah(B,FOC.m)):FOC.type==="ma"?maTeks(B,FOC.i):FOC.type==="picu"?picuTeks():FOC.type==="gejala"?gejalaTeks(B):fokusTeks(B,FOC.type)):explain(B,C,i);t.hidden=false;redraw();const w=t.offsetWidth,h=t.offsetHeight;
+if(out&&!FOC){t.hidden=true;redraw();return}HOV=out?null:i;MY=y;t.innerHTML=FOC?(FOC.json?jsonTeks(B,FOC.i,FOC.d):FOC.type==="krit"?kritTeks(B,FOC.i,FOC.d,FOC.n):FOC.type==="empat"?(/^(BELI|JUAL)/.test((label4(B,FOC.i)||{}).t)?kritTeks(B,FOC.i,label4(B,FOC.i).d)+"<hr>":"")+empatTeks(B,FOC.i):FOC.type==="mekar"?(j=>kritTeks(B,j||FOC.m.q,FOC.m.d,j?j-FOC.m.p:0))(mekarSah(B,FOC.m)):FOC.type==="ma"?maTeks(B,FOC.i):FOC.type==="picu"?picuTeks():FOC.type==="gejala"?gejalaTeks(B):fokusTeks(B,FOC.type)):explain(B,C,i);t.hidden=false;redraw();const w=t.offsetWidth,h=t.offsetHeight;
 let left=e.clientX+(e.clientX>innerWidth/2?-w-16:16),top=e.pointerType==="touch"?e.clientY+40:e.clientY-h/2;
 /* saat menyorot, kotak diletakkan di sisi kiri agar candle terakhir dan panah tidak tertutup */
 if(FOC){left=r.left+8;top=innerWidth<700?(r.bottom+h<innerHeight?r.bottom+6:r.top-h-6):(e.clientX<left+w+12&&e.clientY<r.top+h+12?innerHeight-h-6:r.top+8)}
@@ -1198,7 +1250,7 @@ function ready(){$("#net").className="ok";$("#boot").textContent="Data siap."}
 setInterval(()=>{if(!CACHED&&C.length>100)try{localStorage.setItem(CK(),JSON.stringify(C.slice(-300)))}catch(e){}},10000);
 try{const a=JSON.parse(localStorage.getItem(CK()));if(a&&a.length>P.n+40){C=a;CACHED=true;setTimeout(()=>{if(CACHED)render()},0)}}catch(e){}
 $("#go").onclick=()=>{$("#start").hidden=true;requestAnimationFrame(()=>{CACHED&&!C.length?0:redraw()})};$("#go").focus();
-window.BandRadar={calc:calc,study:study};press();connect(true);setInterval(()=>{if(dirty&&!document.hidden){dirty=false;render();mtf()}},2000);setInterval(()=>{if(!document.hidden)scan()},30000);mtf();
+window.BandRadar={calc:calc,study:study};fetch("band-radar-aturan.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;for(const k in j)if([-1,0,1].includes(j[k]))MIRIP[k]=j[k];LKEY=null;dirty=true;redraw()}).catch(()=>{});press();connect(true);setInterval(()=>{if(dirty&&!document.hidden){dirty=false;render();mtf()}},2000);setInterval(()=>{if(!document.hidden)scan()},30000);mtf();
 })();
 </script>
 <style id="premium">
